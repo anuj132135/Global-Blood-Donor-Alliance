@@ -1,92 +1,113 @@
 const mongoose = require("mongoose");
 
-const userSchema = mongoose.Schema({
-    fullname : {
-        type : String,
-        required : true,
-        trim : true
+const userSchema = mongoose.Schema(
+  {
+    donorId: {
+      type: String,
+      unique: true,
+      default: null,
     },
-    email : {
-        type : String,
-        required : true,
-        unique : true,
-        trim : true
+    donor: {
+      type: String,
+      enum : ['active', 'inactive'],
+      default : 'inactive',
     },
-    mobile : {
-        type : String,
-        required : true,
-        unique : true,
-        trim : true
+    fullname: {
+      type: String,
+      required: true,
+      trim: true,
     },
-    password : {
-        type : String,
-        required : true,
-        trim : true
+    email: {
+      type: String,
+      required: true,
+      unique: true,
+      trim: true,
     },
-    gender : {
-        type : String,
-        required : true,
-        enum : ['male', 'female', 'other'],
-        trim : true
+    mobile: {
+      type: String,
+      required: true,
+      unique: true,
+      trim: true,
     },
-    dateOfBirth : {
-        type : Date,
-        required : true,
-        trim : true
+    password: {
+      type: String,
+      required: true,
+      trim: true,
     },
-    bloodGroup : {
-        type : String,
-        enum : ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-','O+', 'O-'],
-        required : true,
-        trim : true
+    gender: {
+      type: String,
+      required: true,
+      enum: ["male", "female", "other"],
+      trim: true,
     },
-    weight : {
-        type : Number,
-        required : true,
-        trim : true
+    dateOfBirth: {
+      type: Date,
+      required: true,
+      trim: true,
     },
-    lastDonation : {
-        type : Date,
-        trim : true
+    bloodGroup: {
+      type: String,
+      enum: ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"],
+      required: true,
+      trim: true,
     },
-    city : {
-        type : String,
-        required : true,
-        trim : true
+    weight: {
+      type: Number,
+      required: true,
+      trim: true,
     },
-    state : {
-        type : String,
-        required : true,
-        trim : true
+    lastDonation: {
+      type: Date,
+      trim: true,
     },
-    pincode : {
-        type : Number,
-        maxlength: 6,
-        required : true,
-        trim : true
+    availableForDonation: {
+      type: Boolean,
+      default: false,
     },
-    address : {
-        type : String,
-        required : true,
-        trim : true
+    donationRadius: {
+      type: String,
+      default: "5km",
     },
-    terms : {
-        type : Boolean,
-        required : true,
-        default : false
+    city: {
+      type: String,
+      required: true,
+      trim: true,
     },
-    isVarified : {
-        type : Boolean,
-        default : false
+    state: {
+      type: String,
+      required: true,
+      trim: true,
     },
-    otp : {
-        type: String
+    pincode: {
+      type: Number,
+      maxlength: 6,
+      required: true,
+      trim: true,
     },
-    otpExpiry : {
-        type : Date
-    }
-},{
-    timestamps : true
-});
+    address: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    terms: {
+      type: Boolean,
+      required: true,
+      default: false,
+    },
+    isVarified: {
+      type: Boolean,
+      default: false,
+    },
+    otp: {
+      type: String,
+    },
+    otpExpiry: {
+      type: Date,
+    },
+  },
+  {
+    timestamps: true,
+  },
+);
 
 module.exports = mongoose.model("User", userSchema);

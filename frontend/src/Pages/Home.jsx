@@ -4,10 +4,8 @@ import {
   Label,
   ListBox,
   Select,
-  useTheme,
   Avatar,
   Card,
-  Link,
   Chip,
 } from "@heroui/react";
 import DonorCarousel from "../Components/DonorCarousel";
@@ -15,23 +13,24 @@ import Header from "../Components/Header";
 import Counter from "../Components/Counter";
 import Footer from "../Components/Footer";
 import "./Home.css";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import api from "../api/api";
+import getLocation  from "../api/getLocaton";
 import { useDispatch, useSelector } from "react-redux";
-import {setUser} from "../Authentication/authSlice"
-import {setHospital} from "../Authentication/hospitalAuthSlice"
-import {setLoader} from "../Authentication/loaderSlice"
+import { setUser } from "../Authentication/authSlice";
+import { setHospital } from "../Authentication/hospitalAuthSlice";
+import { setLoader } from "../Authentication/loaderSlice";
 import { HomeSkeleton } from "../Skeleton/HomeSkeleton";
 import BloodRequest from "../Components/BloodRequest";
-import { Droplet, DropletOffIcon } from "lucide-react";
+import { Droplet, HeartHandshake } from "lucide-react";
+import BecomeDonor from "../Components/BecomeDonor";
 
 function Home() {
-
   const user = useSelector((state) => state.user.value);
   const hospital = useSelector((state) => state.hospital.value);
   const loader = useSelector((state) => state.loader.value);
-  
-  const dispatch = useDispatch()
+
+  const dispatch = useDispatch();
 
   const navigate = useNavigate();
 
@@ -41,8 +40,8 @@ function Home() {
         const response = await api.get("/profile");
         dispatch(setUser(response.data.user));
       } catch (error) {
-       dispatch(setUser(null));
-      }finally{
+        dispatch(setUser(null));
+      } finally {
         dispatch(setLoader(false));
       }
     };
@@ -52,26 +51,39 @@ function Home() {
         const response = await api.get("/hospital-profile");
         dispatch(setHospital(response.data.hospital));
       } catch (error) {
-       dispatch(setHospital(null));
-      }finally{
+        dispatch(setHospital(null));
+      } finally {
         dispatch(setLoader(false));
       }
     };
 
+    // const handleGetLocation = async () => {
+    //   try {
+    //     const location = await getLocation();
+    //     console.log("location:", location)
+    //   } catch (error) {
+    //     console.log("Location Error:", error.message);
+    //   }
+    // };
+    
     getProfile();
     getHospitalProfile();
+    // handleGetLocation();
 
   }, [navigate]);
-  
-  return (
-    <>
-      {loader == true ? <HomeSkeleton/> : null}
 
+  return loader === true ? (
+    <HomeSkeleton />
+  ) : (
+    <>
       {/* Header */}
       <Header />
-      
+
       {/* Hero Section */}
-      <div className="mx-auto max-w-7xl py-10  my-10 flex flex-col lg:flex-row md:items-center md:justify-center" data-aos="fade-up">
+      <div
+        className="mx-auto max-w-7xl py-10  my-10 flex flex-col lg:flex-row md:items-center md:justify-center"
+        data-aos="fade-up"
+      >
         <div className="hero-section p-4 md:py-20 md:pr-20  lg:w-[50%] flex lg:block items-center justify-center flex-col">
           <p className="rounded-2xl border-[var(--primary-color)] border inline-block py-1 px-4 bg-red-950 text-[var(--primary-color)] font-bold">
             Global Blood Donor Alliance
@@ -85,11 +97,27 @@ function Home() {
             Donor Alliance and connect blood donors, recipients, hospitals, and
             blood banks on one trusted platform.
           </p>
-          <BloodRequest className="bg-red-500 m-2 mt-8 md:m-4 p-6 "/>
-          <Button className="m-2 mb-8 md:m-4 p-6 bg-transparent border">
-            <Droplet/>
-            Become a Donor
-          </Button>
+
+          {user != null ? (
+            <>
+              <BecomeDonor className="m-2 mb-8 md:m-4 p-6 bg-transparent border" />
+            </>
+          ) : (
+            <>
+              <Link to="/user-login" className="no-underline">
+                <Button className="bg-red-500 m-2 mt-8 md:m-4 p-6">
+                  <HeartHandshake />
+                  Blood Request
+                </Button>
+              </Link>
+              <Link to="/user-login" className="no-underline">
+                <Button className="m-2 mb-8 md:m-4 p-6 bg-transparent border">
+                  <Droplet />
+                  Become a Donor
+                </Button>
+              </Link>
+            </>
+          )}
         </div>
         <div className="hero-image md:scale-150 lg:w-[50%] mx-auto">
           <div className="circle"></div>
@@ -119,7 +147,10 @@ function Home() {
       </div>
 
       {/* Counter Section */}
-      <div className="counter mx-auto py-10  my-10  flex flex-col items-center justify-around md:flex-row w-[80%] bg-[var(--bg-box-color)] rounded-xl" data-aos="fade-up">
+      <div
+        className="counter mx-auto py-10  my-10  flex flex-col items-center justify-around md:flex-row w-[80%] bg-[var(--bg-box-color)] rounded-xl"
+        data-aos="fade-up"
+      >
         <div className="p-4 ">
           <Counter target={250000} />
           <p className="text-center">Registered Donors</p>
@@ -370,9 +401,20 @@ function Home() {
             blood request to instantly connect with nearby compatible donors,
             hospitals, and blood banks.
           </p>
-          <Button className="my-8 bg-[var(--text-color)] text-[var(--primary-color)] px-8">
-            Create Blood Request
-          </Button>
+          {user != null ? (
+            <>
+              <BecomeDonor className="my-8 bg-[var(--text-color)] text-[var(--primary-color)] px-8" />
+            </>
+          ) : (
+            <>
+              <Link to="/user-login" className="no-underline">
+                <Button className="my-8 bg-[var(--text-color)] text-[var(--primary-color)] px-8">
+                  <HeartHandshake />
+                  Create Blood Request
+                </Button>
+              </Link>
+            </>
+          )}
         </div>
         <svg
           viewBox="0 0 20 20"
@@ -1487,364 +1529,17 @@ function Home() {
               </Card.Description>
             </Card.Header>
             <Card.Footer>
-              <Button className="bg-transparent w-full border">
-                View Details
-              </Button>
-            </Card.Footer>
-          </Card>
-          <Card className="md:w-[300px] lg:w-[350px] bg-[var(--bg-box-color)] ring-2 ring-[var(--primary-color)] m-4">
-            <Card.Header>
-              <svg
-                fill="#F53A3F"
-                viewBox="0 0 20 20"
-                className="my-4"
-                width="1.5rem"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
-                <g
-                  id="SVGRepo_tracerCarrier"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                ></g>
-                <g id="SVGRepo_iconCarrier">
-                  <path d="M10.203.561c-.027-.215-.38-.215-.406 0-.883 7.107-5.398 8.572-5.398 13.512 0 3.053 2.564 5.527 5.601 5.527 3.036 0 5.6-2.475 5.6-5.527 0-4.94-4.514-6.405-5.397-13.512zM9.35 8.418c-.059.219-.123.444-.189.678-.401 1.424-.856 3.039-.856 4.906 0 1.012-.598 1.371-1.156 1.371a1.161 1.161 0 0 1-1.156-1.166c0-2.207 1.062-3.649 2-4.92.295-.398.572-.775.797-1.15.103-.172.38-.164.506.006.059.08.079.182.054.275z"></path>
-                </g>
-              </svg>
-              <Card.Title className="text-[var(--text-color)] my-2 text-xl flex justify-between items-center">
-                City Care Hospital{" "}
-              </Card.Title>
-              <Card.Description>
-                <p className="my-1">
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    className="inline-block mx-2"
-                    width="1rem"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
-                    <g
-                      id="SVGRepo_tracerCarrier"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    ></g>
-                    <g id="SVGRepo_iconCarrier">
-                      {" "}
-                      <path
-                        d="M12 21C15.5 17.4 19 14.1764 19 10.2C19 6.22355 15.866 3 12 3C8.13401 3 5 6.22355 5 10.2C5 14.1764 8.5 17.4 12 21Z"
-                        stroke="#F53A3F"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      ></path>{" "}
-                      <path
-                        d="M12 13C13.6569 13 15 11.6569 15 10C15 8.34315 13.6569 7 12 7C10.3431 7 9 8.34315 9 10C9 11.6569 10.3431 13 12 13Z"
-                        stroke="#F53A3F"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      ></path>{" "}
-                    </g>
-                  </svg>
-                  Gomti Nagar, Lucknow
-                </p>
-                <div className="my-4 bg-[#381a1b] p-4 rounded-xl">
-                  <h1 className="text-[var(--primary-color)] text-3xl ">
-                    1240
-                  </h1>
-                  <p className="text-[var(--text-color)]">Available Units</p>
-                </div>
-              </Card.Description>
-            </Card.Header>
-            <Card.Footer>
-              <Button className="bg-transparent w-full border">
-                View Details
-              </Button>
-            </Card.Footer>
-          </Card>
-          <Card className="md:w-[300px] lg:w-[350px] bg-[var(--bg-box-color)] ring-2 ring-[var(--primary-color)] m-4">
-            <Card.Header>
-              <svg
-                fill="#F53A3F"
-                viewBox="0 0 20 20"
-                className="my-4"
-                width="1.5rem"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
-                <g
-                  id="SVGRepo_tracerCarrier"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                ></g>
-                <g id="SVGRepo_iconCarrier">
-                  <path d="M10.203.561c-.027-.215-.38-.215-.406 0-.883 7.107-5.398 8.572-5.398 13.512 0 3.053 2.564 5.527 5.601 5.527 3.036 0 5.6-2.475 5.6-5.527 0-4.94-4.514-6.405-5.397-13.512zM9.35 8.418c-.059.219-.123.444-.189.678-.401 1.424-.856 3.039-.856 4.906 0 1.012-.598 1.371-1.156 1.371a1.161 1.161 0 0 1-1.156-1.166c0-2.207 1.062-3.649 2-4.92.295-.398.572-.775.797-1.15.103-.172.38-.164.506.006.059.08.079.182.054.275z"></path>
-                </g>
-              </svg>
-              <Card.Title className="text-[var(--text-color)] my-2 text-xl flex justify-between items-center">
-                City Care Hospital{" "}
-              </Card.Title>
-              <Card.Description>
-                <p className="my-1">
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    className="inline-block mx-2"
-                    width="1rem"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
-                    <g
-                      id="SVGRepo_tracerCarrier"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    ></g>
-                    <g id="SVGRepo_iconCarrier">
-                      {" "}
-                      <path
-                        d="M12 21C15.5 17.4 19 14.1764 19 10.2C19 6.22355 15.866 3 12 3C8.13401 3 5 6.22355 5 10.2C5 14.1764 8.5 17.4 12 21Z"
-                        stroke="#F53A3F"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      ></path>{" "}
-                      <path
-                        d="M12 13C13.6569 13 15 11.6569 15 10C15 8.34315 13.6569 7 12 7C10.3431 7 9 8.34315 9 10C9 11.6569 10.3431 13 12 13Z"
-                        stroke="#F53A3F"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      ></path>{" "}
-                    </g>
-                  </svg>
-                  Gomti Nagar, Lucknow
-                </p>
-                <div className="my-4 bg-[#381a1b] p-4 rounded-xl">
-                  <h1 className="text-[var(--primary-color)] text-3xl ">
-                    1240
-                  </h1>
-                  <p className="text-[var(--text-color)]">Available Units</p>
-                </div>
-              </Card.Description>
-            </Card.Header>
-            <Card.Footer>
-              <Button className="bg-transparent w-full border">
-                View Details
-              </Button>
-            </Card.Footer>
-          </Card>
-          <Card className="md:w-[300px] lg:w-[350px] bg-[var(--bg-box-color)] ring-2 ring-[var(--primary-color)] m-4">
-            <Card.Header>
-              <svg
-                fill="#F53A3F"
-                viewBox="0 0 20 20"
-                className="my-4"
-                width="1.5rem"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
-                <g
-                  id="SVGRepo_tracerCarrier"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                ></g>
-                <g id="SVGRepo_iconCarrier">
-                  <path d="M10.203.561c-.027-.215-.38-.215-.406 0-.883 7.107-5.398 8.572-5.398 13.512 0 3.053 2.564 5.527 5.601 5.527 3.036 0 5.6-2.475 5.6-5.527 0-4.94-4.514-6.405-5.397-13.512zM9.35 8.418c-.059.219-.123.444-.189.678-.401 1.424-.856 3.039-.856 4.906 0 1.012-.598 1.371-1.156 1.371a1.161 1.161 0 0 1-1.156-1.166c0-2.207 1.062-3.649 2-4.92.295-.398.572-.775.797-1.15.103-.172.38-.164.506.006.059.08.079.182.054.275z"></path>
-                </g>
-              </svg>
-              <Card.Title className="text-[var(--text-color)] my-2 text-xl flex justify-between items-center">
-                City Care Hospital{" "}
-              </Card.Title>
-              <Card.Description>
-                <p className="my-1">
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    className="inline-block mx-2"
-                    width="1rem"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
-                    <g
-                      id="SVGRepo_tracerCarrier"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    ></g>
-                    <g id="SVGRepo_iconCarrier">
-                      {" "}
-                      <path
-                        d="M12 21C15.5 17.4 19 14.1764 19 10.2C19 6.22355 15.866 3 12 3C8.13401 3 5 6.22355 5 10.2C5 14.1764 8.5 17.4 12 21Z"
-                        stroke="#F53A3F"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      ></path>{" "}
-                      <path
-                        d="M12 13C13.6569 13 15 11.6569 15 10C15 8.34315 13.6569 7 12 7C10.3431 7 9 8.34315 9 10C9 11.6569 10.3431 13 12 13Z"
-                        stroke="#F53A3F"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      ></path>{" "}
-                    </g>
-                  </svg>
-                  Gomti Nagar, Lucknow
-                </p>
-                <div className="my-4 bg-[#381a1b] p-4 rounded-xl">
-                  <h1 className="text-[var(--primary-color)] text-3xl ">
-                    1240
-                  </h1>
-                  <p className="text-[var(--text-color)]">Available Units</p>
-                </div>
-              </Card.Description>
-            </Card.Header>
-            <Card.Footer>
-              <Button className="bg-transparent w-full border">
-                View Details
-              </Button>
-            </Card.Footer>
-          </Card>
-          <Card className="md:w-[300px] lg:w-[350px] bg-[var(--bg-box-color)] ring-2 ring-[var(--primary-color)] m-4">
-            <Card.Header>
-              <svg
-                fill="#F53A3F"
-                viewBox="0 0 20 20"
-                className="my-4"
-                width="1.5rem"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
-                <g
-                  id="SVGRepo_tracerCarrier"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                ></g>
-                <g id="SVGRepo_iconCarrier">
-                  <path d="M10.203.561c-.027-.215-.38-.215-.406 0-.883 7.107-5.398 8.572-5.398 13.512 0 3.053 2.564 5.527 5.601 5.527 3.036 0 5.6-2.475 5.6-5.527 0-4.94-4.514-6.405-5.397-13.512zM9.35 8.418c-.059.219-.123.444-.189.678-.401 1.424-.856 3.039-.856 4.906 0 1.012-.598 1.371-1.156 1.371a1.161 1.161 0 0 1-1.156-1.166c0-2.207 1.062-3.649 2-4.92.295-.398.572-.775.797-1.15.103-.172.38-.164.506.006.059.08.079.182.054.275z"></path>
-                </g>
-              </svg>
-              <Card.Title className="text-[var(--text-color)] my-2 text-xl flex justify-between items-center">
-                City Care Hospital{" "}
-              </Card.Title>
-              <Card.Description>
-                <p className="my-1 text-[var(--text-color)]">
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    className="inline-block mx-2"
-                    width="1rem"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
-                    <g
-                      id="SVGRepo_tracerCarrier"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    ></g>
-                    <g id="SVGRepo_iconCarrier">
-                      {" "}
-                      <path
-                        d="M12 21C15.5 17.4 19 14.1764 19 10.2C19 6.22355 15.866 3 12 3C8.13401 3 5 6.22355 5 10.2C5 14.1764 8.5 17.4 12 21Z"
-                        stroke="#F53A3F"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      ></path>{" "}
-                      <path
-                        d="M12 13C13.6569 13 15 11.6569 15 10C15 8.34315 13.6569 7 12 7C10.3431 7 9 8.34315 9 10C9 11.6569 10.3431 13 12 13Z"
-                        stroke="#F53A3F"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      ></path>{" "}
-                    </g>
-                  </svg>
-                  Gomti Nagar, Lucknow
-                </p>
-                <div className="my-4 bg-[#381a1b] p-4 rounded-xl">
-                  <h1 className="text-[var(--primary-color)] text-3xl ">
-                    1240
-                  </h1>
-                  <p className="text-[var(--text-color)]">Available Units</p>
-                </div>
-              </Card.Description>
-            </Card.Header>
-            <Card.Footer>
-              <Button className="bg-transparent w-full border">
-                View Details
-              </Button>
-            </Card.Footer>
-          </Card>
-          <Card className="md:w-[300px] lg:w-[350px] bg-[var(--bg-box-color)] ring-2 ring-[var(--primary-color)] m-4">
-            <Card.Header>
-              <svg
-                fill="#F53A3F"
-                viewBox="0 0 20 20"
-                className="my-4"
-                width="1.5rem"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
-                <g
-                  id="SVGRepo_tracerCarrier"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                ></g>
-                <g id="SVGRepo_iconCarrier">
-                  <path d="M10.203.561c-.027-.215-.38-.215-.406 0-.883 7.107-5.398 8.572-5.398 13.512 0 3.053 2.564 5.527 5.601 5.527 3.036 0 5.6-2.475 5.6-5.527 0-4.94-4.514-6.405-5.397-13.512zM9.35 8.418c-.059.219-.123.444-.189.678-.401 1.424-.856 3.039-.856 4.906 0 1.012-.598 1.371-1.156 1.371a1.161 1.161 0 0 1-1.156-1.166c0-2.207 1.062-3.649 2-4.92.295-.398.572-.775.797-1.15.103-.172.38-.164.506.006.059.08.079.182.054.275z"></path>
-                </g>
-              </svg>
-              <Card.Title className="text-[var(--text-color)] my-2 text-xl flex justify-between items-center">
-                City Care Hospital{" "}
-              </Card.Title>
-              <Card.Description>
-                <p className="my-1">
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    className="inline-block mx-2"
-                    width="1rem"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
-                    <g
-                      id="SVGRepo_tracerCarrier"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    ></g>
-                    <g id="SVGRepo_iconCarrier">
-                      {" "}
-                      <path
-                        d="M12 21C15.5 17.4 19 14.1764 19 10.2C19 6.22355 15.866 3 12 3C8.13401 3 5 6.22355 5 10.2C5 14.1764 8.5 17.4 12 21Z"
-                        stroke="#F53A3F"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      ></path>{" "}
-                      <path
-                        d="M12 13C13.6569 13 15 11.6569 15 10C15 8.34315 13.6569 7 12 7C10.3431 7 9 8.34315 9 10C9 11.6569 10.3431 13 12 13Z"
-                        stroke="#F53A3F"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      ></path>{" "}
-                    </g>
-                  </svg>
-                  Gomti Nagar, Lucknow
-                </p>
-                <div className="my-4 bg-[#381a1b] p-4 rounded-xl">
-                  <h1 className="text-[var(--primary-color)] text-3xl ">
-                    1240
-                  </h1>
-                  <p className="text-[var(--text-color)]">Available Units</p>
-                </div>
-              </Card.Description>
-            </Card.Header>
-            <Card.Footer>
-              <Button className="bg-transparent w-full border">
-                View Details
-              </Button>
+              {user != null ? (
+                <Button className="bg-transparent w-full border">
+                  View Details
+                </Button>
+              ) : (
+                <Link to="/user-login" className="inline-block w-full">
+                  <Button className="bg-transparent w-full border">
+                    View Details
+                  </Button>
+                </Link>
+              )}
             </Card.Footer>
           </Card>
         </div>

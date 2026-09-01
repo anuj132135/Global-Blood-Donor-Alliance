@@ -47,6 +47,10 @@ const registerUser = async (req, res) => {
 
     const otp = Math.floor(100000 + Math.random() * 900000).toString();
 
+    const year = new Date().getFullYear();
+    const random = Math.floor(1000 + Math.random() * 9000000000000);
+    const donorId = `#GBDA-${year}-${random}`;
+    
     const register = await User.create({
       fullname,
       email,
@@ -75,6 +79,7 @@ const registerUser = async (req, res) => {
     const generateToken = jwt.sign(
       {
         id: register._id,
+        type: "User"
       },
       process.env.JWT_SECRET,
       { expiresIn: "7d" },
@@ -123,6 +128,7 @@ const loginUser = async (req, res) => {
     const generateToken = jwt.sign(
       {
         id: user._id,
+        type: "User"
       },
       process.env.JWT_SECRET,
       { expiresIn: "7d" },
@@ -150,7 +156,7 @@ const loginUser = async (req, res) => {
 const getProfile = async (req, res) => {
   res.json({
     success: true,
-    user: req.user,
+    user: req.user
   });
 };
 
@@ -164,6 +170,45 @@ const logout = (req, res) => {
     message: "Logout successful",
   });
 };
+
+const updateUser = async (req, res) => {
+  try {
+    const user = await User.findByIdAndUpdate(
+      req.params.id,
+      req.body,
+      {
+        new: true,
+        runValidators: true
+      }
+    );
+
+    if (!user) {
+      return res.status(404).json({
+        message: "User not found "
+      });
+    }
+
+    res.status(200).json({
+      message: "Profile updated successfully",
+      user
+    });
+  } catch (error) {
+    console.error("Update user error:", error);
+
+    res.status(500).json({
+      message: error.message
+    });
+  }
+};
+
+// exports.deleteUser = async (req, res) => {
+//   try {
+//     await User.findByIdAndDelete(req.params.id);
+//     res.json({ message: "User deleted" });
+//   } catch (error) {
+//     res.status(500).json({ message: error.message });
+//   }
+// };
 
 // const uploadImage = async (req, res) => {
 //   res.status(200).json({
@@ -190,4 +235,4 @@ const logout = (req, res) => {
 // };
 
 // module.exports = { registerUser, loginUser, getProfile, uploadImage };
-module.exports = { registerUser, getProfile , loginUser, logout};
+module.exports = { registerUser, getProfile , loginUser, logout, updateUser};

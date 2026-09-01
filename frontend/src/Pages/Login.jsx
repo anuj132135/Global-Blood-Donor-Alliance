@@ -1,44 +1,23 @@
-import React, { useState } from "react";
+import React from "react";
 import Logo from "../assets/logo.png";
 import bgImage from "../assets/regimage.png";
-import { Button } from "@heroui/react";
-import { Eye, EyeSlash } from "@gravity-ui/icons";
-import { useForm } from "react-hook-form";
-import { Link, useNavigate } from "react-router-dom";
-import "./UserReg.css";
-import api from "../api/api";
+import UserLogin from "../Components/UserLogin";
+import {Tabs} from "@heroui/react";
+import HospitalLogin from "../Components/HospitalLogin";
+import BloodbankLogin from "../Components/BloodbankLogin";
 
-function UserLogin() {
+function Login() {
 
-  const navigate = useNavigate();
-
-  const {
-    register,
-    handleSubmit,
-    reset,
-    watch,
-    formState: { errors, isSubmitting },
-  } = useForm();
-
-  const onSubmit = async (data) => {
-    try {
-      const response = await api.post("/login", data);
-      alert(response.data.message)
-      reset();
-      navigate('/');
-    } catch (error) {
-      alert(error.response?.data?.message || "Something went wrong");
-    }
-  };
+ 
 
   return (
     <>
       <div
-        className="relative lg:flex bg-cover bg-left bg-no-repeat bg-transparent-500 "
+        className="relative grid lg:grid-cols-2 bg-cover bg-left bg-no-repeat bg-transparent-500 "
         style={{ backgroundImage: `url(${bgImage})` }}
       >
         <div className="absolute inset-0 bg-black/60"></div>
-        <div className=" p-20 w-[40%] relative z-10 hidden lg:block">
+        <div className=" p-20 w-full relative z-10 hidden lg:block">
           <div className=" flex items-center">
             <img src={Logo} alt="Logo" className="w-15 mr-4" />
             <h1 className="customFont text-xl">Global Blood Donor Alliance</h1>
@@ -353,80 +332,38 @@ function UserLogin() {
             </div>
           </div>
         </div>
-        <div className="form lg:w-[60%] h-[40rem] lg:sticky top-10 relative z-10 p-8 lg:p-20 my-20 m-2 rounded-xl lg:m-20 bg-[var(--bg-box-color)]">
-          <h1 className="customFont text-3xl lg:text-4xl ">
-            <img src={Logo} alt="Logo" className="w-15 mr-4 my-4 lg:hidden" />
-            Sign In to Your Account
-          </h1>
-          <p className="my-4">
-            Enter your credentials to access your dashboard.
-          </p>
-          <form
-            className="flex flex-col gap-4"
-            method="POST"
-            onSubmit={handleSubmit(onSubmit)}
-          >
-            <div className="lg:grid lg:grid-cols-1">
-              <div>
-                <label htmlFor="email-or-mobile">
-                  Email <span className="text-red-500">*</span>
-                </label>
-                <input
-                  type="email"
-                  placeholder="Enter your email"
-                  id="email-or-mobile"
-                  {...register("email", { required: "This field is required"})}
-                />
-                {errors.emailOrMobile && (
-                  <small className="text-red-400 my-1">
-                    {errors.emailOrMobile.message}
-                  </small>
-                )}
-              </div>
-            </div>
-            
-            <div className="lg:grid lg:grid-cols-1">
-              <div>
-                <label htmlFor="password">
-                  Password <span className="text-red-500">*</span>
-                </label>
-                <input
-                  type="text"
-                  placeholder="Enter your password"
-                  id="password"
-                  {...register("password", { required: true })}
-                />
-                {errors.password && (
-                  <small className="text-red-400 my-1">
-                    This field is required
-                  </small>
-                )}
-              </div>
-            </div>
-            
-            {/* <div>
-              <label className="flex items-center">
-                <input
-                  type="checkbox"
-                  {...register("rememberMe")}
-                />
-               Remember Me
-              </label>
-            </div> */}
-            
-            <input type={isSubmitting ? "disable" : "submit"} className=" w-full bg-[var(--primary-color)] my-4 py-6 font-bold text-md" value={isSubmitting ? "Submitting..." : "Sign In"}/> 
-            <a href="" className="text-center text-red-500">Forgot Password?</a>
-            <p className="text-center">
-              Don't have an account? &nbsp;
-              <Link to="/registration" className="text-[var(--primary-color)]">
-                Create Account
-              </Link>
-            </p>
-          </form>
+        <div className="py-20 lg:pr-10 lg:sticky top-0 self-start ">
+          <Tabs className="w-full">
+            <Tabs.ListContainer className="bg-[var(--bg-box-color)]">
+              <Tabs.List aria-label="Options">
+                <Tabs.Tab id="user" className="text-[var(--text-color)] ">
+                  User
+                  <Tabs.Indicator className="bg-red-500"/>
+                </Tabs.Tab>
+                <Tabs.Tab id="hospital" className="text-[var(--text-color)] ">
+                  Hospital
+                  <Tabs.Indicator className="bg-red-500"/>
+                </Tabs.Tab>
+                <Tabs.Tab id="blood_bank" className="text-[var(--text-color)] ">
+                  Blood Bank
+                  <Tabs.Indicator className="bg-red-500"/>
+                </Tabs.Tab>
+              </Tabs.List>
+            </Tabs.ListContainer>
+            <Tabs.Panel className="pt-4" id="user">
+              <UserLogin/>
+            </Tabs.Panel>
+            <Tabs.Panel className="pt-4" id="hospital">
+              <HospitalLogin/>
+            </Tabs.Panel>
+            <Tabs.Panel className="pt-4" id="blood_bank">
+              <BloodbankLogin/>
+            </Tabs.Panel>
+          </Tabs>
         </div>
       </div>
     </>
   );
 }
 
-export default UserLogin;
+export default Login;

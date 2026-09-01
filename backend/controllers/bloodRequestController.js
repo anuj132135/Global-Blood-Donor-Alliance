@@ -1,0 +1,96 @@
+const BloodRequest = require("../models/BloodRequest");
+
+const createBloodRequest = async (req, res) => {
+  try {
+    const {
+      patientName,
+      bloodGroup,
+      unitsRequired,
+      urgency,
+      location,
+      hospital_prescriptions,
+    } = req.body;
+
+    const user = req.user;
+    console.log(user)
+
+    if (!user) {
+      return res.status(401).json({
+        message: "User not authenticated",
+      });
+    }
+
+    const random = Math.floor(1000 + Math.random() * 900000);
+    const bloodRequestId = `#GBDA-${user._id}${random}`;
+
+    const bloodRequest = await BloodRequest.create({
+      requesterId: user._id,
+      requesterType: req.user.type,
+      bloodRequestId,
+      patientName,
+      email: user.email,
+      mobile: user.mobile,
+      bloodGroup,
+      unitsRequired,
+      urgency,
+      location,
+      hospital_prescriptions,
+    });
+
+    res.status(201).json({
+      message: "Blood request created successfully",
+    });
+  } catch (error) {
+    console.error("Create Blood Request Error:", error);
+
+    res.status(500).json({
+      message: error.message,
+    });
+  }
+};
+
+const getBloodRequest = async (req, res) => {
+  try {
+    const user = req.user;
+
+    const getData = await BloodRequest.find({
+      requesterId: user._id,
+    });
+
+    res.status(201).json({
+      data: getData,
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: error.message,
+    });
+  }
+};
+
+const deleteBloodRequest = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const deleteData = await BloodRequest.deleteOne({ _id: id });
+
+    if (deleteData.deletedCount === 0) {
+      return res.status(404).json({
+        message: "User not found",
+      });
+    }
+
+    res.status(200).json({
+      message: "User deleted successfully",
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: error.message,
+    });
+  }
+};
+
+module.exports = {
+  createBloodRequest,
+  getBloodRequest,
+  deleteBloodRequest
+};

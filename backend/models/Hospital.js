@@ -19,7 +19,7 @@ const hospitalSchema = mongoose.Schema(
       required: true,
       trim: true,
     },
-    hostpitalEmail: {
+    hospitalEmail: {
       type: String,
       required: true,
       unique: true,

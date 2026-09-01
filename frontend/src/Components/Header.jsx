@@ -1,11 +1,12 @@
 import React from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
-import logo from "../assets/logo.png";
 import { Button } from "@heroui/react";
 import ThemeSwitcher from "./ThemeSwitcher";
 import api from "../api/api";
 import { useSelector } from "react-redux";
 import BloodRequest from "./BloodRequest";
+import BecomeDonor from "./BecomeDonor";
+import { Droplet, TrashIcon } from "lucide-react";
 
 function Header() {
   const user = useSelector((state) => state.user.value);
@@ -20,6 +21,7 @@ function Header() {
       navigate("/user-login");
     }
   };
+ 
 
   return (
     <>
@@ -72,7 +74,7 @@ function Header() {
               <div className="flex shrink-0 items-center">
                 <Link to="/">
                   <img
-                    src={logo}
+                    src="/logo.png"
                     alt="Global Blood Donor Alliance"
                     className="h-10 w-auto"
                   />
@@ -146,8 +148,9 @@ function Header() {
             </div>
             {/* Buttons */}
             <div className="hidden lg:ml-6 lg:flex absolute inset-y-0 right-0 pr-2 lg:static lg:inset-auto lg:ml-6 lg:pr-0 ">
-              {user  === null || hospital === null  ? (
-                <>
+              {hospital != null || user != null  ? (
+                <BloodRequest className="bg-[var(--bg-color)] border border-1 mx-2"/>
+              ) : <>
                   <Button
                     variant="ghost"
                     className="text-[var(--text-color)] mx-2"
@@ -160,17 +163,14 @@ function Header() {
                   >
                     <Link to="/registration">Register</Link>
                   </Button>
-                </>
-              ) : <BloodRequest className="bg-[var(--bg-color)] border border-1 mx-2"/>}
+                </> }
               
-              <Button
-                className="bg-[var(--primary-color)] mx-2"
-              >
-                Become a Donor
-              </Button>
+              {user != null ?
+              <BecomeDonor className="w-full bg-[var(--primary-color)]"/>
+              : <Link to="/user-login"><Button className="w-full bg-[var(--primary-color)]"><Droplet/>Become a Donor</Button></Link>}
             </div>
             {/* User Profile */}
-            {user !== null || hospital !== null ? (
+            {user != null || hospital != null ? (
               <div className="absolute inset-y-0 right-0 flex items-center pr-2 lg:static lg:inset-auto lg:ml-6 lg:pr-0">
                 <button
                   type="button"
@@ -209,10 +209,11 @@ function Header() {
                   <el-menu
                     anchor="bottom end"
                     popover
-                    className="w-48 origin-top-right rounded-md bg-[var(--bg-box-color)] py-1 outline -outline-offset-1 outline-white/10 transition transition-discrete [--anchor-gap:--spacing(2)] data-closed:scale-95 data-closed:transform data-closed:opacity-0 data-enter:duration-100 data-enter:ease-out data-leave:duration-75 data-leave:ease-in"
+                    className="w-48 origin-top-right rounded-md bg-[var(--bg-box-color)] py-1 outline -outline-offset-1 outline-white/10 transition transition-discrete [--anchor-gap:--spacing(2)] data-closed:scale-95 data-closed:transform data-closed:opacity-0 data-enter:duration-100 data-enter:ease-out data-leave:duration-75 data-leave:ease-in "
+                   style={{transition : "none"}}
                   >
                     <Link
-                      to="/manage-profile"
+                      to="/manage-profile/user-profile-informarion"
                       className="block px-4 py-2 text-sm text-gray-300 focus:bg-white/5 focus:outline-hidden"
                     >
                       Your profile
@@ -298,7 +299,9 @@ function Header() {
             >
               Contact Us
             </NavLink>
-            {user == null || hospital == null ?
+            {user != null || hospital != null ?
+                <BloodRequest className="w-full my-2 bg-[var(--bg-color)] border"/> 
+              : 
               <>
                 <Button
                   variant="ghost"
@@ -312,17 +315,11 @@ function Header() {
                 >
                   <Link to="/registration">Register</Link>
                 </Button> 
-              </> : 
-              <>
-                <BloodRequest className="w-full my-2 bg-[var(--bg-color)] border"/>
-              </>
+              </> 
             }
-                <Button
-                variant="danger"
-                className="bg-[var(--primary-color)] my-2 w-full"
-                >
-                  <Link to="/user-login">Become a Donor</Link>
-                </Button>
+              {user != null ?
+              <BecomeDonor className="w-full bg-[var(--primary-color)]"/>
+              : <Link to="/user-login"><Button className="w-full bg-[var(--primary-color)]"><Droplet/>Become a Donor</Button></Link>}
 
           </div>
         </el-disclosure>

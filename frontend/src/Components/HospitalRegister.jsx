@@ -106,16 +106,16 @@ function HospitalRegister() {
           <div className="lg:grid lg:grid-cols-2 gap-4">
             {/* Hospital Email */}
             <div>
-              <label htmlFor="hostpitalEmail">
+              <label htmlFor="hospitalEmail">
                 Hospital Email <span className="text-red-500">*</span>
               </label>
               <input
                 type="email"
                 placeholder="Enter your hospital email"
-                id="hostpitalEmail"
-                {...register("hostpitalEmail", { required: true })}
+                id="hospitalEmail"
+                {...register("hospitalEmail", { required: true })}
               />
-              {errors.hostpitalEmail && (
+              {errors.hospitalEmail && (
                 <small className="text-red-400 my-1">
                   This field is required
                 </small>

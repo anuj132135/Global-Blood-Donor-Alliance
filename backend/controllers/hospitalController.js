@@ -9,7 +9,7 @@ const registerHospital = async (req, res) => {
       hospitalName,
       hospitalType,
       regNumber,
-      hostpitalEmail,
+      hospitalEmail,
       hospitalPhoneNo,
       hospitalEmergencyPhoneNo,
       country,
@@ -26,7 +26,7 @@ const registerHospital = async (req, res) => {
       terms
     } = req.body;
 
-    const emailExist = await Hospital.findOne({ hostpitalEmail });
+    const emailExist = await Hospital.findOne({ hospitalEmail });
     const mobileExist = await Hospital.findOne({ hospitalPhoneNo });
 
     if (emailExist) {
@@ -54,7 +54,7 @@ const registerHospital = async (req, res) => {
       hospitalName,
       hospitalType,
       regNumber,
-      hostpitalEmail,
+      hospitalEmail,
       hospitalPhoneNo,
       hospitalEmergencyPhoneNo,
       country,
@@ -81,6 +81,7 @@ const registerHospital = async (req, res) => {
     const generateToken = jwt.sign(
       {
         id: register._id,
+        type: "Hospital"
       },
       process.env.JWT_SECRET,
       { expiresIn: "7d" },
@@ -104,19 +105,19 @@ const registerHospital = async (req, res) => {
   }
 };
 
-const loginUser = async (req, res) => {
+const loginHospital = async (req, res) => {
   try {
-    const { email, password } = req.body;
+    const { hospitalEmail, password } = req.body;
 
-    const user = await User.findOne({ email });
+    const hospital = await Hospital.findOne({ hospitalEmail });
 
-    if (!user) {
+    if (!hospital) {
       return res.status(400).json({
         message: "Invalid Credentials",
       });
     }
 
-    const verify = await bcrypt.compare(password, user.password)
+    const verify = await bcrypt.compare(password, hospital.password)
 
     if(!verify){
         return res.status(400).json({
@@ -126,7 +127,8 @@ const loginUser = async (req, res) => {
 
     const generateToken = jwt.sign(
       {
-        id: user._id,
+        id: hospital._id,
+        type: "Hospital"
       },
       process.env.JWT_SECRET,
       { expiresIn: "7d" },
@@ -140,8 +142,6 @@ const loginUser = async (req, res) => {
     });
 
     res.status(200).json({
-      // user: user,
-      // token: generateToken,
       message: "You are loggedin successfully!",
     })
   } catch (err) {
@@ -158,16 +158,7 @@ const getHospitalProfile = async (req, res) => {
   });
 };
 
-const logout = (req, res) => {
-  res.cookie("token", "", {
-    httpOnly: true,
-    expires: new Date(0),
-  });
 
-  res.json({
-    message: "Logout successful",
-  });
-};
 
 // const uploadImage = async (req, res) => {
 //   res.status(200).json({
@@ -194,4 +185,4 @@ const logout = (req, res) => {
 // };
 
 // module.exports = { registerUser, loginUser, getProfile, uploadImage };
-module.exports = { registerHospital, getHospitalProfile , loginUser, logout};
+module.exports = { registerHospital, getHospitalProfile , loginHospital};

@@ -20,7 +20,7 @@ function BloodBankRegister() {
   // submit data
   const onSubmit = async (data) => {
     try {
-      const response = await api.post("/register", data);
+      const response = await api.post("/register-bloodbank", data);
       alert(response.data.message);
       reset();
       navigate("/");
@@ -93,10 +93,10 @@ function BloodBankRegister() {
                 {...register("bloodBankType", { required: true })}
               >
                 <option value="">Blood Bank Type</option>
-                <option value="government">Government</option>
-                <option value="private">Private</option>
-                <option value="trust">Trust</option>
-                <option value="other">Other</option>
+                <option value="Government">Government</option>
+                <option value="Private">Private</option>
+                <option value="Trust">Trust</option>
+                <option value="Other">Other</option>
               </select>
               {errors.bloodBankType && (
                 <small className="text-red-400 my-1">
@@ -106,16 +106,16 @@ function BloodBankRegister() {
             </div>
             {/* Registration Number */}
             <div>
-              <label htmlFor="regNumber">
+              <label htmlFor="registrationNumber">
                 Registration Number <span className="text-red-500">*</span>
               </label>
               <input
                 type="text"
                 placeholder="Enter your registration number"
-                id="regNumber"
-                {...register("regNumber", { required: true })}
+                id="registrationNumber"
+                {...register("registrationNumber", { required: true })}
               />
-              {errors.regNumber && (
+              {errors.registrationNumber && (
                 <small className="text-red-400 my-1">
                   This field is required
                 </small>
@@ -125,16 +125,16 @@ function BloodBankRegister() {
           <div className="lg:grid lg:grid-cols-2 gap-4">
             {/* Blood Bank Email */}
             <div>
-              <label htmlFor="bloodBankEmail">
+              <label htmlFor="email">
                 Blood Bank Email <span className="text-red-500">*</span>
               </label>
               <input
                 type="email"
                 placeholder="Enter blood bank email"
-                id="bloodBankEmail"
-                {...register("bloodBankEmail", { required: true })}
+                id="email"
+                {...register("email", { required: true })}
               />
-              {errors.bloodBankEmail && (
+              {errors.email && (
                 <small className="text-red-400 my-1">
                   This field is required
                 </small>
@@ -142,16 +142,16 @@ function BloodBankRegister() {
             </div>
             {/* Blood Bank Mobile Number */}
             <div>
-              <label htmlFor="bloodBankMobileNo">
+              <label htmlFor="phone">
                 Blood Bank Phone Number <span className="text-red-500">*</span>
               </label>
               <input
                 type="text"
                 placeholder="Enter blood bank phone number"
-                id="bloodBankMobileNo"
-                {...register("bloodBankMobileNo", { required: true })}
+                id="phone"
+                {...register("phone", { required: true })}
               />
-              {errors.bloodBankMobileNo && (
+              {errors.phone && (
                 <small className="text-red-400 my-1">
                   This field is required
                 </small>
@@ -238,14 +238,14 @@ function BloodBankRegister() {
           </div>
           {/* Adress */}
           <div className="lg:grid lg:grid-cols-1">
-            <label htmlFor="address">
+            <label htmlFor="completeAddress">
               Complete Address <span className="text-red-500">*</span>
             </label>
             <textarea
-              id="address"
-              {...register("address", { required: true })}
+              id="completeAddress"
+              {...register("completeAddress", { required: true })}
             ></textarea>
-            {errors.address && (
+            {errors.completeAddress && (
               <small className="text-red-400 my-1">
                 This field is required
               </small>
@@ -259,16 +259,16 @@ function BloodBankRegister() {
           <div className="lg:grid lg:grid-cols-1 gap-4">
             {/* Admin Name */}
             <div>
-              <label htmlFor="adminName">
+              <label htmlFor="authorizedPersonName">
                 Admin Name <span className="text-red-500">*</span>
               </label>
               <input
                 type="text"
                 placeholder="Enter Administrator Name"
-                id="adminName"
-                {...register("adminName", { required: true })}
+                id="authorizedPersonName"
+                {...register("authorizedPersonName", { required: true })}
               />
-              {errors.adminName && (
+              {errors.authorizedPersonName && (
                 <small className="text-red-400 my-1">
                   This field is required
                 </small>
@@ -278,16 +278,16 @@ function BloodBankRegister() {
           <div className="lg:grid lg:grid-cols-2 gap-4">
             {/* Admin Email */}
             <div>
-              <label htmlFor="adminEmail">
+              <label htmlFor="authorizedPersonEmail">
                 Admin Email <span className="text-red-500">*</span>
               </label>
               <input
                 type="text"
                 placeholder="Enter Email"
-                id="adminEmail"
-                {...register("adminEmail", { required: true })}
+                id="authorizedPersonEmail"
+                {...register("authorizedPersonEmail", { required: true })}
               />
-              {errors.adminEmail && (
+              {errors.authorizedPersonEmail && (
                 <small className="text-red-400 my-1">
                   This field is required
                 </small>
@@ -295,16 +295,16 @@ function BloodBankRegister() {
             </div>
             {/* Admin Phone */}
             <div>
-              <label htmlFor="adminPhone">
+              <label htmlFor="authorizedPersonPhone">
                 Admin Phone <span className="text-red-500">*</span>
               </label>
               <input
                 type="text"
                 placeholder="Enter Phone Number"
-                id="adminPhone"
-                {...register("adminPhone", { required: true })}
+                id="authorizedPersonPhone"
+                {...register("authorizedPersonPhone", { required: true })}
               />
-              {errors.adminPhone && (
+              {errors.authorizedPersonPhone && (
                 <small className="text-red-400 my-1">
                   This field is required
                 </small>
@@ -360,15 +360,17 @@ function BloodBankRegister() {
               <input
                 type="checkbox"
                 id="bloodCollection"
-                {...register("bloodCollection")}
+                value="Blood Collection"
+                {...register("services")}
               />
               <label htmlFor="bloodCollection">Blood Collection</label>
             </div>
             <div className="bg-[var(--bg-color)] rounded-xl flex items-center">
               <input
                 type="checkbox"
-                id="bloodStorage"
-                {...register("bloodStorage")}
+                id="BloodStorage"
+                value="Blood Storage"
+                {...register("services")}
               />
               <label htmlFor="bloodStorage">Blood Storage</label>
             </div>
@@ -376,19 +378,21 @@ function BloodBankRegister() {
               <input
                 type="checkbox"
                 id="bloodTesting"
-                {...register("bloodTesting")}
+                value="Blood Testing"
+                {...register("services")}
               />
               <label htmlFor="bloodTesting">Blood Testing</label>
             </div>
             <div className="bg-[var(--bg-color)] rounded-xl flex items-center">
-              <input type="checkbox" id="bloodComponentSeparation" {...register("bloodComponentSeparation")} />
+              <input type="checkbox" id="bloodComponentSeparation" value="Blood Component Separation" {...register("services")} />
               <label htmlFor="bloodComponentSeparation">Blood Component Separation</label>
             </div>
             <div className="bg-[var(--bg-color)] rounded-xl flex items-center">
               <input
                 type="checkbox"
                 id="bloodTransfusion"
-                {...register("bloodTransfusion")}
+                value="Blood Transfusion"
+                {...register("services")}
               />
               <label htmlFor="bloodTransfusion">Blood Transfusion</label>
             </div>
@@ -396,20 +400,21 @@ function BloodBankRegister() {
               <input
                 type="checkbox"
                 id="emergencyBloodSupply"
-                {...register("emergencyBloodSupply")}
+                value="Emergency Blood Supply"
+                {...register("services")}
               />
               <label htmlFor="emergencyBloodSupply">Emergency Blood Supply</label>
             </div>
             <div className="bg-[var(--bg-color)] rounded-xl flex items-center">
-              <input type="checkbox" id="PlasmaCollection" {...register("PlasmaCollection")} />
+              <input type="checkbox" id="PlasmaCollection" value="Plasma Collection" {...register("services")} />
               <label htmlFor="PlasmaCollection">Plasma Collection</label>
             </div>
             <div className="bg-[var(--bg-color)] rounded-xl flex items-center">
-              <input type="checkbox" id="plateletCollection" {...register("plateletCollection")} />
+              <input type="checkbox" id="plateletCollection" value="Platelet Collection" {...register("services")} />
               <label htmlFor="plateletCollection">Platelet Collection</label>
             </div>
             <div className="bg-[var(--bg-color)] rounded-xl flex items-center">
-              <input type="checkbox" id="mobileBloodDonationCamp" {...register("mobileBloodDonationCamp")} />
+              <input type="checkbox" id="mobileBloodDonationCamp" value="Mobile Blood Donation Camp" {...register("services")} />
               <label htmlFor="mobileBloodDonationCamp">Mobile Blood Donation Camp</label>
             </div>
           </div>
@@ -427,12 +432,12 @@ function BloodBankRegister() {
                 to="/terms-and-conditions"
                 className="text-red-500 underline"
               >
-                {" "}
-                Terms & Conditions{" "}
-              </Link>{" "}
-              &nbsp; and &nbsp;{" "}
+                
+                Terms & Conditions
+              </Link>
+              &nbsp; and &nbsp;
               <Link to="/privacy-policy" className="text-red-500 underline">
-                {" "}
+                
                 Privacy Policy
               </Link>
               .
@@ -447,7 +452,7 @@ function BloodBankRegister() {
             value={isSubmitting ? "Submitting..." : "Create Account"}
           />
           <p className="text-center">
-            Already have an account?{" "}
+            Already have an account?
             <Link to="/user-login" className="text-[var(--primary-color)]">
               sign in
             </Link>
