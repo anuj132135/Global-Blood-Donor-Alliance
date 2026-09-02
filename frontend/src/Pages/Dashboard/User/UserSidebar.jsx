@@ -20,6 +20,7 @@ import api from "../../../api/api";
 import { useSelector } from "react-redux";
 import { Pulse } from "@gravity-ui/icons";
 
+
 function UserSidebar() {
   const user = useSelector((state) => state.user.value);
 
@@ -34,7 +35,6 @@ function UserSidebar() {
   return (
     <aside
       className="hidden lg:sticky lg:top-[6rem] lg:block w-[5rem] h-[13rem] lg:min-h-[100vh]"
-      data-aos="fade-up"
     >
       <Drawer>
         <aside className=" z-1 h-full grid left-0 bg-[var(--bg-box-color)] ">
@@ -137,44 +137,21 @@ function UserSidebar() {
                 {user?.donorId != null ? (
                   <li title="Donation Request">
                     <NavLink
+                    to="/manage-profile/donation-request"
                       className={({ isActive }) =>
                         isActive
                           ? "inline-block px-5 bg-red-500 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
                           : "inline-block px-5 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
                       }
                     >
-                      <Pulse />
-                    </NavLink>
-                  </li>
-                ) : (
-                  <li title="Saved Hospitals">
-                    <NavLink
-                      className={({ isActive }) =>
-                        isActive
-                          ? "inline-block px-5 bg-red-500 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
-                          : "inline-block px-5 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
-                      }
-                    >
-                      <Bookmark />
-                    </NavLink>
-                  </li>
-                )}
-                {user?.donorId != null ? (
-                  <li title="Verification">
-                    <NavLink
-                      className={({ isActive }) =>
-                        isActive
-                          ? "inline-block px-5 bg-red-500 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
-                          : "inline-block px-5 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
-                      }
-                    >
-                      <Verified />
+                      <Pulse className="w-6 h-6" />
                     </NavLink>
                   </li>
                 ) : null}
 
                 <li title="Notifications">
                   <NavLink
+                  to="/manage-profile/notifications"
                     className={({ isActive }) =>
                       isActive
                         ? "inline-block px-5 bg-red-500 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
@@ -184,38 +161,8 @@ function UserSidebar() {
                     <Bell />
                   </NavLink>
                 </li>
-                <li title="Emergency Contact">
-                  <NavLink
-                    className={({ isActive }) =>
-                      isActive
-                        ? "inline-block px-5 bg-red-500 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
-                        : "inline-block px-5 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
-                    }
-                  >
-                    <PhoneCall />
-                  </NavLink>
-                </li>
-                <li title="Privacy & Security">
-                  <NavLink
-                    className={({ isActive }) =>
-                      isActive
-                        ? "inline-block px-5 bg-red-500 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
-                        : "inline-block px-5 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
-                    }
-                  >
-                    <ShieldCheck className="w-5 h-5" />
-                  </NavLink>
-                </li>
-                <li title="Logout">
-                  <NavLink
-                    className={({ isActive }) =>
-                      isActive
-                        ? "inline-block px-5 bg-red-500 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
-                        : "inline-block px-5 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
-                    }
-                  >
+                <li title="Logout " className="cursor-pointer my-4">
                     <LogOut onClick={handleLogout} className="text-red-500" />
-                  </NavLink>
                 </li>
               </ul>
             </nav>
@@ -238,147 +185,125 @@ function UserSidebar() {
               <Drawer.Body>
                 <nav className="w-full">
                   <ul className="text-white">
-                    <li className="">
-                      <NavLink className={({ isActive }) =>
+                    <li>
+                      <NavLink 
+                        to="/manage-profile/user-profile-informarion"
+                      className={({ isActive }) =>
                         isActive
                           ? "inline-block px-5 bg-red-500 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
                           : "inline-block px-5 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
                       }>
-                        <UserPen className="mr-2" />
+                        <UserPen className="inline-block mr-2" />
                         personal Information
                       </NavLink>
                     </li>
                     <li>
-                      <NavLink className={({ isActive }) =>
+                      <NavLink 
+                      to="/manage-profile/user-medical-information"
+                      className={({ isActive }) =>
                         isActive
                           ? "inline-block px-5 bg-red-500 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
                           : "inline-block px-5 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
                       }>
-                        <HeartPulse className="mr-2" />
+                        <HeartPulse className="inline-block mr-2" />
                         Medical information
                       </NavLink>
                     </li>
                     <li>
-                      <NavLink className={({ isActive }) =>
+                      <NavLink 
+                      to="/manage-profile/user-address-details"
+                      className={({ isActive }) =>
                         isActive
                           ? "inline-block px-5 bg-red-500 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
                           : "inline-block px-5 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
                       }>
-                        <MapPin className="mr-2" />
+                        <MapPin className="inline-block mr-2" />
                         Address Details
                       </NavLink>
                     </li>
                     {user?.donorId != null ? (
                       <li>
-                        <NavLink className={({ isActive }) =>
+                        <NavLink 
+                        to="/manage-profile/donor-availability-and-preference"
+                        className={({ isActive }) =>
                         isActive
                           ? "inline-block px-5 bg-red-500 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
                           : "inline-block px-5 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
                       }>
-                          <SlidersHorizontal className="mr-2" />
+                          <SlidersHorizontal className="inline-block mr-2" />
                           Donor Availability & Preference
                         </NavLink>
                       </li>
                     ) : (
                       <li>
-                        <NavLink className={({ isActive }) =>
+                        <NavLink 
+                        to="/manage-profile/current-blood-request"
+                        className={({ isActive }) =>
                         isActive
                           ? "inline-block px-5 bg-red-500 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
                           : "inline-block px-5 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
                       }>
-                          <HeartPulse className="mr-2" />
+                          <HeartPulse className="inline-block mr-2" />
                           Current Blood Request
                         </NavLink>
                       </li>
                     )}
                     {user?.donorId != null ? (
                       <li>
-                        <NavLink className={({ isActive }) =>
+                        <NavLink 
+                         to="/manage-profile/donation-history"
+                        className={({ isActive }) =>
                         isActive
                           ? "inline-block px-5 bg-red-500 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
                           : "inline-block px-5 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
                       }>
-                          <History className="mr-2" />
+                          <History className="inline-block mr-2" />
                           Donation History
                         </NavLink>
                       </li>
                     ) : (
                       <li>
-                        <NavLink className={({ isActive }) =>
+                        <NavLink 
+                        to="/manage-profile/request-history"
+                        className={({ isActive }) =>
                         isActive
                           ? "inline-block px-5 bg-red-500 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
                           : "inline-block px-5 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
                       }>
-                          <History className="mr-2" />
+                          <History className="inline-block mr-2" />
                           Request History
                         </NavLink>
                       </li>
                     )}
                     {user?.donorId != null ? (
                       <li>
-                        <NavLink className={({ isActive }) =>
+                        <NavLink 
+                        to="/manage-profile/donation-request"
+                        className={({ isActive }) =>
                         isActive
                           ? "inline-block px-5 bg-red-500 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
                           : "inline-block px-5 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
                       }>
-                          <Pulse className="mr-3" />
+                          <Pulse className="inline-block mr-3" />
                           Donation Request
                         </NavLink>
                       </li>
-                    ) : (
-                      <li>
-                        <NavLink className={({ isActive }) =>
-                        isActive
-                          ? "inline-block px-5 bg-red-500 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
-                          : "inline-block px-5 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
-                      }>
-                          <Bookmark className="mr-2" />
-                          Saved Hospitals
-                        </NavLink>
-                      </li>
-                    )}
-                    {user?.donorId != null ? (
-                      <li>
-                        <NavLink className={({ isActive }) =>
-                        isActive
-                          ? "inline-block px-5 bg-red-500 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
-                          : "inline-block px-5 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
-                      }>
-                          <Verified className="mr-2" />
-                          Verification
-                        </NavLink>
-                      </li>
                     ) : null}
+
                     <li>
-                      <NavLink className={({ isActive }) =>
+                      <NavLink
+                      to="/manage-profile/notifications"
+                      className={({ isActive }) =>
                         isActive
                           ? "inline-block px-5 bg-red-500 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
                           : "inline-block px-5 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
                       }>
-                        <Bell className="mr-2" />
+                        <Bell className="inline-block mr-2" />
                         Notifications
                       </NavLink>
                     </li>
-                    <li>
-                      <NavLink className={({ isActive }) =>
-                        isActive
-                          ? "inline-block px-5 bg-red-500 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
-                          : "inline-block px-5 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
-                      }>
-                        <PhoneCall className="mr-2" />
-                        Emergency Contact
-                      </NavLink>
-                    </li>
-                    <li>
-                      <NavLink className={({ isActive }) =>
-                        isActive
-                          ? "inline-block px-5 bg-red-500 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
-                          : "inline-block px-5 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
-                      }>
-                        <ShieldCheck className="mr-2 h-5 w-5" />
-                        Privacy & Security
-                      </NavLink>
-                    </li>
+                   
+                    
                   </ul>
                 </nav>
                 <ul className="my-3">
@@ -387,7 +312,7 @@ function UserSidebar() {
                       onClick={handleLogout}
                       className=" border-t border-b  hover:bg-red-900 px-16  py-4 w-full text-red-300 flex"
                     >
-                      <LogOut className="mr-2 " />
+                      <LogOut className="inline-block mr-2 " />
                       Logout
                     </NavLink>
                   </li>

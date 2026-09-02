@@ -17,6 +17,9 @@ import CurrentBloodRequest from "./Pages/Dashboard/User/CurrentBloodRequest";
 import DonorAvailabilityAndPreferences from "./Pages/Dashboard/User/DonorAvailabilityAndPreferences";
 import DonationHistory from "./Pages/Dashboard/User/DonationHistory";
 import UserRequestHistory from "./Pages/Dashboard/User/UserRequestHistory";
+import DonationRequest from "./Pages/Dashboard/User/DonationRequest";
+import Notifications from "./Pages/Dashboard/User/Notifications";
+import NotFound from "./Pages/NotFound";
 
 function App() {
   return (
@@ -39,6 +42,9 @@ function App() {
       <Route path="/manage-profile/donor-availability-and-preference" element={<DonorAvailabilityAndPreferences/>}/>
       <Route path="/manage-profile/donation-history" element={<DonationHistory/>}/>
       <Route path="/manage-profile/request-history" element={<UserRequestHistory/>}/>
+      <Route path="/manage-profile/donation-request" element={<DonationRequest/>}/>
+      <Route path="/manage-profile/notifications" element={<Notifications/>}/>
+      <Route path="*" element={<NotFound/>}/>
       
     </Routes>
     </>

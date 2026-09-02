@@ -81,7 +81,7 @@ function UserProfileInformation() {
             className="m-4 lg:m-8 p-4 bg-[var(--bg-box-color)] rounded-xl"
             data-aos="fade-up"
           >
-            <div className="flex items-center justify-between flex-col lg:flex-row">
+            <div className="flex lg:items-center justify-between flex-col lg:flex-row">
               <div className="flex items-center">
                 <Person className="h-12 w-12 text-[var(--primary-color)] bg-red-950 p-3 rounded-md mr-4" />
                 <div>
@@ -96,7 +96,7 @@ function UserProfileInformation() {
               <input
                 type="submit"
                 onClick={handleSubmit(onSubmit)}
-                className=" p-2 cursor-pointer bg-[var(--primary-color)] my-4 mx-2 rounded-md"
+                className=" p-2 cursor-pointer bg-[var(--primary-color)] lg-w-auto my-4 mx-2 rounded-md"
                 form="profileInformation"
                 value={"Save Changes"}
               />

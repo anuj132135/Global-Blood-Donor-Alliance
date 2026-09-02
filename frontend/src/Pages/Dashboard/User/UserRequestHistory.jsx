@@ -37,7 +37,8 @@ function UserRequestHistory() {
     getProfile();
   }, [navigate]);
 
-  const getBloodRequests = async () => {
+  useEffect(() => {
+    const getBloodRequests = async () => {
     try {
       const response = await api.get("/all-blood-request");
       setBloodRequests(response.data.data);
@@ -50,6 +51,7 @@ function UserRequestHistory() {
   };
 
   getBloodRequests();
+  }, [])
 
   return (
     <>

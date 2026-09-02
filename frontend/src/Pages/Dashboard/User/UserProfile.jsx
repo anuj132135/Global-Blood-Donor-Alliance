@@ -1,30 +1,36 @@
-import { CircleFill, ThunderboltFill } from "@gravity-ui/icons";
+import { CircleFill } from "@gravity-ui/icons";
 import { Avatar, Badge, Chip } from "@heroui/react";
 import {
   Calendar,
   Camera,
-  Circle,
-  Heart,
   HeartHandshake,
   ShieldAlert,
   ShieldCheck,
   Siren,
 } from "lucide-react";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
-import { Link } from "react-router-dom";
+import api from "../../../api/api";
 
 function UserProfile() {
   const user = useSelector((state) => state.user.value);
+  const [bloodRequests, setBloodRequests] = useState([]);
 
-  const [activeDonor, setActiveDonor] = useState("Available for Donate");
-  const donorStatus = () => {
-    setActiveDonor((prev) =>
-      prev === "Available for Donate"
-        ? "Unavailable for Donate"
-        : "Available for Donate",
-    );
-  };
+  useEffect(() => {
+    const getBloodRequests = async () => {
+      try {
+        const response = await api.get("/all-blood-request");
+        setBloodRequests(response.data.data);
+      } catch (error) {
+        console.error(
+          "Error fetching blood requests:",
+          error.response?.data?.message || error.message,
+        );
+      }
+    };
+
+    getBloodRequests();
+  }, []);
 
   return (
     <section className="m-4 lg:m-0 lg:w-[90rem] rounded-xl" data-aos="fade-up">
@@ -41,10 +47,16 @@ function UserProfile() {
               <Camera className="text-white" />
             </Badge>
           </Badge.Anchor>
-          <div className="mx-6 flex flex-col justify-around">
+          <div className="mx-6 flex flex-col">
             <h1 className="text-4xl customFont my-4 mb-0 text-center lg:text-left">
               {user?.fullname}
             </h1>
+            
+            <Chip className="bg-red-950 text-white mx-auto lg:mx-0 my-2">
+              <CircleFill className="text-red-500 w-2 m-1" />
+              Blood Group{" "}
+              <b className="text-red-300">&nbsp; {user?.bloodGroup}</b>
+            </Chip>
 
             {user?.donorId != null ? (
               <>
@@ -57,36 +69,44 @@ function UserProfile() {
                     <ShieldCheck /> Varified Donor
                   </Chip>
                 )}
-                <small className="text-gray-400 text-center lg:text-left my-2 lg:my-0">
+                <small className="text-gray-400 text-center lg:text-left my-2">
                   Donor ID: <span className="text-white">{user?.donorId}</span>
                 </small>
               </>
             ) : null}
-            <Chip className="bg-red-950 text-white mx-auto lg:mx-0">
-              <CircleFill className="text-red-500 w-2 m-1" />
-              Blood Group{" "}
-              <b className="text-red-300">&nbsp; {user?.bloodGroup}</b>
-            </Chip>
           </div>
         </div>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-0 my-4 lg:my-0">
           <div className="hover:outline hover:outline-red-500  flex flex-col justify-around items-center p-4 h-full w-35 rounded-xl bg-[var(--bg-color)]">
             <HeartHandshake className="text-red-500 bg-red-950 w-10 h-10 p-2 rounded-xl" />
-            <h1 className="customFont text-3xl">15</h1>
+            <h1 className="customFont text-3xl">
+              {bloodRequests.filter((data) => data.status === "active").length}
+            </h1>
             <small className="uppercase text-[12px] text-center text-gray-400 font-bold">
-              Blood Requests
+              Active Blood Requests
             </small>
           </div>
           <div className="hover:outline hover:outline-green-500  flex flex-col justify-around items-center p-4 h-full w-35 rounded-xl bg-[var(--bg-color)]">
             <Siren className="text-green-500 bg-green-950 w-10 h-10 p-2 rounded-xl" />
-            <h1 className="customFont text-3xl">42</h1>
+            <h1 className="customFont text-3xl">
+              {
+                bloodRequests.filter((data) => data.urgency === "Emergency")
+                  .length
+              }
+            </h1>
             <small className="uppercase text-[12px] text-center text-gray-400 font-bold">
-              Emergency Requests
+              Last Donation
             </small>
           </div>
           <div className="hover:outline hover:outline-blue-500  flex flex-col justify-around items-center p-4 h-full w-35 rounded-xl bg-[var(--bg-color)]">
             <Calendar className="text-blue-500 bg-blue-950 w-10 h-10 p-2 rounded-xl" />
-            <h1 className="customFont text-sm">March 2026</h1>
+            <h1 className="customFont text-sm">
+              {new Date(user?.createdAt).toLocaleDateString("en-GB", {
+                day: "2-digit",
+                month: "short",
+                year: "numeric",
+              })}
+            </h1>
             <small className="uppercase text-[12px] text-center text-gray-400 font-bold">
               Member Since
             </small>
@@ -95,7 +115,7 @@ function UserProfile() {
             <ShieldCheck className="text-yellow-500 bg-yellow-950 w-10 h-10 p-2 rounded-xl" />
             <h1 className="customFont text-3xl">45</h1>
             <small className="uppercase text-[12px] text-center text-gray-400 font-bold">
-              Active Blood Requests
+              Total Donation
             </small>
           </div>
         </div>

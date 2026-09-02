@@ -47,7 +47,8 @@ function CurrentBloodRequest() {
     getProfile();
   }, [navigate]);
 
-  const getBloodRequests = async () => {
+  useEffect(() => {
+ const getBloodRequests = async () => {
     try {
       const response = await api.get("/all-blood-request");
       setBloodRequests(response.data.data);
@@ -60,6 +61,8 @@ function CurrentBloodRequest() {
   };
 
   getBloodRequests();
+  }, [])
+ 
 
   const handleDelete = async (id) => {
     const confirmDelete = window.confirm(

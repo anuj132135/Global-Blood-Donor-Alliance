@@ -99,15 +99,8 @@ function DonationHistory() {
                   </p>
                 </div>
               </div>
-              <input
-                type="submit"
-                //   onClick={handleSubmit(onSubmit)}
-                className=" p-2 cursor-pointer bg-[var(--primary-color)] my-4 mx-2 rounded-md"
-                form="availability"
-                value={"Save Changes"}
-              />
             </div>
-            <div className="grid lg:grid-cols-3 gap-5 my-6">
+            <div className="grid lg:grid-cols-3 gap-5 my-10">
               <div className="border border-[var(--primary-color)] p-4 rounded-xl">
                 <div className="flex items-center justify-between">
                   <p className="font-bold flex items-center">
