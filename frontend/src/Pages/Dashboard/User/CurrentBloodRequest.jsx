@@ -44,25 +44,23 @@ function CurrentBloodRequest() {
       }
     };
 
+    const getActiveBloodRequests = async () => {
+      try {
+        const response = await api.get("/active-blood-request");
+        setBloodRequests(response.data.data);
+      } catch (error) {
+        console.error(
+          "Error fetching blood requests:",
+          error.response?.data?.message || error.message,
+        );
+      }
+    };
+
+    getActiveBloodRequests()
     getProfile();
+
   }, [navigate]);
 
-  useEffect(() => {
- const getBloodRequests = async () => {
-    try {
-      const response = await api.get("/all-blood-request");
-      setBloodRequests(response.data.data);
-    } catch (error) {
-      console.error(
-        "Error fetching blood requests:",
-        error.response?.data?.message || error.message,
-      );
-    }
-  };
-
-  getBloodRequests();
-  }, [])
- 
 
   const handleDelete = async (id) => {
     const confirmDelete = window.confirm(
@@ -123,7 +121,6 @@ function CurrentBloodRequest() {
             ) : (
               <div className="my-4 grid lg:grid-cols-3 gap-5 my-10">
                 {bloodRequests
-                  .filter((data) => data.status === "active")
                   .map((data) => (
                     <div
                       key={data._id}

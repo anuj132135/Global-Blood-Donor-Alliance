@@ -4,13 +4,12 @@ const userSchema = mongoose.Schema(
   {
     donorId: {
       type: String,
-      unique: true,
       default: null,
     },
     donor: {
       type: String,
-      enum : ['active', 'inactive'],
-      default : 'inactive',
+      enum: ["active", "inactive"],
+      default: "inactive",
     },
     fullname: {
       type: String,
@@ -88,6 +87,18 @@ const userSchema = mongoose.Schema(
       type: String,
       required: true,
       trim: true,
+    },
+    location: {
+      type: {
+        type: String,
+        enum: ["Point"],
+        default: "Point",
+      },
+
+      coordinates: {
+        type: [Number],
+        required: true,
+      },
     },
     terms: {
       type: Boolean,

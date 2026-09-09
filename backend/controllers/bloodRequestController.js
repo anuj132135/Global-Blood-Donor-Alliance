@@ -6,13 +6,13 @@ const createBloodRequest = async (req, res) => {
       patientName,
       bloodGroup,
       unitsRequired,
+      address,
       urgency,
       location,
       hospital_prescriptions,
     } = req.body;
 
     const user = req.user;
-    console.log(user)
 
     if (!user) {
       return res.status(401).json({
@@ -32,6 +32,7 @@ const createBloodRequest = async (req, res) => {
       mobile: user.mobile,
       bloodGroup,
       unitsRequired,
+      address,
       urgency,
       location,
       hospital_prescriptions,
@@ -41,8 +42,6 @@ const createBloodRequest = async (req, res) => {
       message: "Blood request created successfully",
     });
   } catch (error) {
-    console.error("Create Blood Request Error:", error);
-
     res.status(500).json({
       message: error.message,
     });
@@ -57,6 +56,42 @@ const getBloodRequest = async (req, res) => {
       requesterId: user._id,
     });
 
+    res.status(201).json({
+      data: getData,
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: error.message,
+    });
+  }
+};
+
+const getActiveBloodRequest = async (req, res) => {
+  try {
+    const user = req.user;
+
+    const getData = await BloodRequest.find({
+      status: "active",
+    });
+
+    res.status(201).json({
+      data: getData,
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: error.message,
+    });
+  }
+};
+
+const getFulfilledAndCanceledBloodRequest = async (req, res) => {
+  try {
+    const user = req.user;
+
+    const getData = await BloodRequest.find({
+      requesterId: user._id,
+      status: { $in: ["fulfilled", "cancelled"] },
+    });
     res.status(201).json({
       data: getData,
     });
@@ -92,5 +127,7 @@ const deleteBloodRequest = async (req, res) => {
 module.exports = {
   createBloodRequest,
   getBloodRequest,
-  deleteBloodRequest
+  getFulfilledAndCanceledBloodRequest,
+  deleteBloodRequest,
+  getActiveBloodRequest,
 };

@@ -32,7 +32,11 @@ const bloodRequestSchema = mongoose.Schema(
     unitsRequired: {
       type: Number,
       required: true,
-      min: 1,
+    },
+    address: {
+      type: String,
+      required: true,
+      maxLength:200,
     },
     urgency: {
       type: String,
@@ -63,7 +67,7 @@ const bloodRequestSchema = mongoose.Schema(
     hospital_prescriptions: {
       type: String,
       trim: true,
-      maxlength: 500,
+      maxlength: 200,
     },
   },
   {

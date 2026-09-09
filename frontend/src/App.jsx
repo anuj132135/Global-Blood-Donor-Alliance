@@ -2,6 +2,7 @@ import { Route, Routes } from "react-router-dom";
 import SplashScreen from "./Components/SplashScreen";
 import Home from "./Pages/Home";
 import About from "./Pages/About";
+import Contact from "./Pages/contact";
 import Login from "./Pages/Login";
 import Register from "./Pages/Register";
 import Terms from "./Pages/Terms";
@@ -9,7 +10,6 @@ import Policy from "./Pages/Policy";
 import SearchDonor from "./Pages/SearchDonor";
 import Hospital from "./Pages/Hospital";
 import SearchBloodBank from "./Pages/SearchBloodBank";
-import ManageProfile from "./Pages/Dashboard/ManageProfile";
 import UserProfileInformation from "./Pages/Dashboard/User/UserProfileInformation";
 import UserMedicalInformation from "./Pages/Dashboard/User/UserMedicalInformation";
 import UserAddressDetails from "./Pages/Dashboard/User/UserAddressDetails";
@@ -29,6 +29,7 @@ function App() {
       <Route path="/user-login" element={<Login/>}/>
       <Route path="/" element={<Home/>}/>
       <Route path="/about" element={<About/>}/>
+      <Route path="/contact" element={<Contact/>}/>
       <Route path="/terms-and-conditions" element={<Terms/>}/>
       <Route path="/privacy-policy" element={<Policy/>}/>
       <Route path="/search-hospital" element={<Hospital/>}/>

@@ -20,6 +20,7 @@ const registerUser = async (req, res) => {
       state,
       pincode,
       address,
+      location,
       terms,
     } = req.body;
 
@@ -48,9 +49,10 @@ const registerUser = async (req, res) => {
     const otp = Math.floor(100000 + Math.random() * 900000).toString();
 
     const year = new Date().getFullYear();
+    const month = new Date().getMonth();
+    const date = new Date().getDate();
     const random = Math.floor(1000 + Math.random() * 9000000000000);
-    const donorId = `#GBDA-${year}-${random}`;
-    
+    const donorId = `#GBDA-${year}-${month}-${date}-${random}`;
     const register = await User.create({
       fullname,
       email,
@@ -65,6 +67,7 @@ const registerUser = async (req, res) => {
       state,
       pincode,
       address,
+      location,
       terms,
       otp,
       otpExpiry: Date.now() + 10 * 60 * 1000,
@@ -79,7 +82,7 @@ const registerUser = async (req, res) => {
     const generateToken = jwt.sign(
       {
         id: register._id,
-        type: "User"
+        type: "User",
       },
       process.env.JWT_SECRET,
       { expiresIn: "7d" },
@@ -96,8 +99,7 @@ const registerUser = async (req, res) => {
       // user: register,
       // token: generateToken,
       message: "user registered successfully!",
-    })
-    
+    });
   } catch (err) {
     res.status(500).json({
       message: err.message,
@@ -117,10 +119,10 @@ const loginUser = async (req, res) => {
       });
     }
 
-    const verify = await bcrypt.compare(password, user.password)
+    const verify = await bcrypt.compare(password, user.password);
 
-    if(!verify){
-        return res.status(400).json({
+    if (!verify) {
+      return res.status(400).json({
         message: "Invalid Credentials",
       });
     }
@@ -128,7 +130,7 @@ const loginUser = async (req, res) => {
     const generateToken = jwt.sign(
       {
         id: user._id,
-        type: "User"
+        type: "User",
       },
       process.env.JWT_SECRET,
       { expiresIn: "7d" },
@@ -145,7 +147,7 @@ const loginUser = async (req, res) => {
       // user: user,
       // token: generateToken,
       message: "You are loggedin successfully!",
-    })
+    });
   } catch (err) {
     res.status(500).json({
       message: err.message,
@@ -156,7 +158,7 @@ const loginUser = async (req, res) => {
 const getProfile = async (req, res) => {
   res.json({
     success: true,
-    user: req.user
+    user: req.user,
   });
 };
 
@@ -173,30 +175,60 @@ const logout = (req, res) => {
 
 const updateUser = async (req, res) => {
   try {
-    const user = await User.findByIdAndUpdate(
-      req.params.id,
-      req.body,
-      {
-        new: true,
-        runValidators: true
-      }
-    );
+    const user = await User.findByIdAndUpdate(req.params.id, req.body, {
+      new: true,
+      runValidators: true,
+    });
 
     if (!user) {
       return res.status(404).json({
-        message: "User not found "
+        message: "User not found ",
       });
     }
 
     res.status(200).json({
       message: "Profile updated successfully",
-      user
+      user,
     });
   } catch (error) {
     console.error("Update user error:", error);
 
     res.status(500).json({
-      message: error.message
+      message: error.message,
+    });
+  }
+};
+
+const becomeDonor = async (req, res) => {
+  try {
+    const year = new Date().getFullYear();
+    const month = new Date().getMonth();
+    const date = new Date().getDate();
+    const random = Math.floor(1000 + Math.random() * 9000000000000);
+    const donorId = `#GBDA-${year}-${month}-${date}-${random}`;
+    const user = await User.findByIdAndUpdate(
+      req.params.id,
+      { ...req.body, donorId },
+      {
+        new: true,
+        runValidators: true,
+      },
+    );
+
+    if (!user) {
+      return res.status(404).json({
+        message: "User not found ",
+      });
+    }
+
+    res.status(200).json({
+      message: "Congratulations! Your donor profile is active.",
+    });
+  } catch (error) {
+    console.error("Update user error:", error);
+
+    res.status(500).json({
+      message: error.message,
     });
   }
 };
@@ -235,4 +267,11 @@ const updateUser = async (req, res) => {
 // };
 
 // module.exports = { registerUser, loginUser, getProfile, uploadImage };
-module.exports = { registerUser, getProfile , loginUser, logout, updateUser};
+module.exports = {
+  registerUser,
+  getProfile,
+  loginUser,
+  logout,
+  updateUser,
+  becomeDonor,
+};

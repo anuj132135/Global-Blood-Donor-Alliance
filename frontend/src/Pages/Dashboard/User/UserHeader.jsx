@@ -8,6 +8,7 @@ import {
   MapPin,
   Phone,
   PhoneCall,
+  SlidersHorizontal,
   UserPen,
 } from "lucide-react";
 import React from "react";
@@ -166,7 +167,7 @@ function UserHeader() {
                                   : "inline-block px-5 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
                               }
                             >
-                              <Pulse className="mr-3 inline-block" />
+                              <HeartPulse className="mr-3 inline-block" />
                               Donation Request
                             </NavLink>
                           </li>

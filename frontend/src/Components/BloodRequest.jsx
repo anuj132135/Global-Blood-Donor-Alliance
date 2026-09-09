@@ -2,8 +2,9 @@ import React from "react";
 import { Button, Modal } from "@heroui/react";
 import { Heart, HeartHandshake } from "lucide-react";
 import { useForm } from "react-hook-form";
-import getLocation from "../api/getLocaton";
 import api from "../api/api";
+import getLocation from "../api/getLocaton";
+
 
 function BloodRequest({ className }) {
   const {
@@ -27,7 +28,7 @@ function BloodRequest({ className }) {
       alert(response.data.message);
       reset();
     } catch (error) {
-      alert(error.response?.data?.message || "Something went wrong");
+      alert(error.message || "Something went wrong");
     }
   };
 
@@ -108,12 +109,27 @@ function BloodRequest({ className }) {
                     <input
                       type="number"
                       id="unitsRequired"
-                      {...register("unitsRequired", { required: true })}
+                      {...register("unitsRequired", {required: "Units required"})}
                     />
+
                     {errors.unitsRequired && (
-                      <span>This field is required</span>
+                      <p>{errors.unitsRequired.message}</p>
                     )}
                   </div>
+                </div>
+                <div>
+                  <label
+                    htmlFor="address"
+                    style={{ color: "lightGray", fontSize: "12px" }}
+                  >
+                    Address
+                  </label>
+                  <input
+                    type="text"
+                    id="address"
+                    {...register("address", { required: true })}
+                  />
+                  {errors.address && <span>This field is required</span>}
                 </div>
 
                 <div className="my-4">
@@ -178,11 +194,20 @@ function BloodRequest({ className }) {
                   </label>
                   <textarea
                     id="hospital_prescriptions"
-                    className="h-30"
-                    {...register("hospital_prescriptions", { required: true })}
+                    className="h-32 w-full rounded border border-gray-300 p-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    {...register("hospital_prescriptions", {
+                      required: "Hospital prescriptions are required",
+                      maxLength: {
+                        value: 200,
+                        message: "Prescription cannot exceed 200 characters",
+                      },
+                    })}
                   ></textarea>
+
                   {errors.hospital_prescriptions && (
-                    <span>This field is required</span>
+                    <span className="mt-1 text-sm text-red-500">
+                      {errors.hospital_prescriptions.message}
+                    </span>
                   )}
                 </div>
                 <input

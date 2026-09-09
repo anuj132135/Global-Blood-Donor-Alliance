@@ -61,6 +61,18 @@ const hospitalSchema = mongoose.Schema(
       required: true,
       trim: true,
     },
+    location: {
+      type: {
+        type: String,
+        enum: ["Point"],
+        default: "Point",
+      },
+
+      coordinates: {
+        type: [Number],
+        required: true,
+      },
+    },
     adminName: {
       type: String,
       required: true,

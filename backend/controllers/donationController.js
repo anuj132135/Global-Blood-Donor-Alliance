@@ -1,6 +1,5 @@
 const Donation = require("../models/Donation");
 
-// Create Donation
 const createDonation = async (req, res) => {
   try {
     const {
@@ -8,7 +7,6 @@ const createDonation = async (req, res) => {
       bloodGroup,
       unitsDonated,
       donationDate,
-      notes,
     } = req.body;
 
     const donor = req.user;
@@ -25,27 +23,21 @@ const createDonation = async (req, res) => {
       bloodGroup,
       unitsDonated,
       donationDate,
-      notes,
-      status: "scheduled",
     });
 
     res.status(201).json({
-      success: true,
       message: "Donation created successfully",
-      data: donation,
     });
   } catch (error) {
     console.error("Create Donation Error:", error);
 
     res.status(500).json({
-      success: false,
       message: error.message,
     });
   }
 };
 
 
-// Get My Donation History
 const getDonationHistory = async (req, res) => {
   try {
     const donor = req.user;
@@ -77,7 +69,6 @@ const getDonationHistory = async (req, res) => {
 };
 
 
-// Get Single Donation
 const getDonationById = async (req, res) => {
   try {
     const { id } = req.params;
@@ -106,7 +97,6 @@ const getDonationById = async (req, res) => {
 };
 
 
-// Update Donation Status
 const updateDonationStatus = async (req, res) => {
   try {
     const { id } = req.params;
@@ -158,7 +148,6 @@ const updateDonationStatus = async (req, res) => {
 };
 
 
-// Cancel Donation
 const cancelDonation = async (req, res) => {
   try {
     const { id } = req.params;

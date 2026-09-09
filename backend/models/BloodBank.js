@@ -1,6 +1,5 @@
 const mongoose = require("mongoose");
 
-
 const bloodBankSchema = new mongoose.Schema(
   {
     bloodBankName: {
@@ -61,7 +60,18 @@ const bloodBankSchema = new mongoose.Schema(
       required: true,
       trim: true,
     },
+    location: {
+      type: {
+        type: String,
+        enum: ["Point"],
+        default: "Point",
+      },
 
+      coordinates: {
+        type: [Number],
+        required: true,
+      },
+    },
     authorizedPersonName: {
       type: String,
       required: true,

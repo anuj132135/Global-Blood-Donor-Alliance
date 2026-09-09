@@ -1,51 +1,55 @@
 import React from "react";
 import Logo from "../assets/logo.png";
-import {
-  Button,
-} from "@heroui/react";
+import { Button } from "@heroui/react";
 import { Eye, EyeSlash } from "@gravity-ui/icons";
-import { useForm } from "react-hook-form"
+import { useForm } from "react-hook-form";
 import { Link, useNavigate } from "react-router-dom";
+import getLocation from "../api/getLocaton";
 import api from "../api/api";
 
 function UserRegister() {
+  const navigate = useNavigate();
 
-     const navigate = useNavigate();
-    
-      const {
-        register,
-        handleSubmit,
-        reset,
-        watch,
-        formState: { errors, isSubmitting },
-      } = useForm()
-    
-      // submit data
-     const onSubmit = async (data) => {
-      try {
-        const response = await api.post("/register", data);
-        alert(response.data.message)
-        reset();
-        navigate('/');
-      } catch (error) {
-        alert(error.response?.data?.message || "Something went wrong");
-      }
-    };
-    
-      // date of birth input
-      const today = new Date();
-    
-      const minDate = new Date(
-        today.getFullYear() - 65,
-        today.getMonth(),
-        today.getDate()
-      );
-    
-      const maxDate = new Date(
-        today.getFullYear() - 18,
-        today.getMonth(),
-        today.getDate()
-      );
+  const {
+    register,
+    handleSubmit,
+    reset,
+    watch,
+    formState: { errors, isSubmitting },
+  } = useForm();
+
+  // submit data
+  const onSubmit = async (data) => {
+    try {
+      const location = await getLocation();
+      const requestData = {
+        ...data,
+        location,
+      };
+      const response = await api.post("/register", requestData);
+      console.log("hello")
+      alert(response.data.message);
+      reset();
+      navigate("/");
+    } catch (error) {
+      alert(error.message || "Something went wrong");
+    }
+  };
+
+  // date of birth input
+  const today = new Date();
+
+  const minDate = new Date(
+    today.getFullYear() - 65,
+    today.getMonth(),
+    today.getDate(),
+  );
+
+  const maxDate = new Date(
+    today.getFullYear() - 18,
+    today.getMonth(),
+    today.getDate(),
+  );
 
   return (
     <>

@@ -1,3 +1,5 @@
+const mongoose = require("mongoose");
+
 const donationSchema = new mongoose.Schema(
   {
     donorId: {
@@ -27,6 +29,19 @@ const donationSchema = new mongoose.Schema(
     donationDate: {
       type: Date,
       required: true,
+    },
+    
+    location: {
+      type: {
+        type: String,
+        enum: ["Point"],
+        default: "Point",
+      },
+
+      coordinates: {
+        type: [Number],
+        required: true,
+      },
     },
 
     status: {

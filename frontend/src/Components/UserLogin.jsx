@@ -4,6 +4,7 @@ import { Link, useNavigate } from "react-router-dom";
 import "../Pages/UserReg.css";
 import api from "../api/api";
 import { Button } from "@heroui/react";
+import getLocation from "../api/getLocaton";
 
 function UserLogin() {
   const navigate = useNavigate();

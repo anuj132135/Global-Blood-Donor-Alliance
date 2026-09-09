@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { CheckCircle, Heart, TriangleAlert, User } from "lucide-react";
+import { CheckCircle, Heart, MinusCircle, Siren, TriangleAlert, User, XCircle } from "lucide-react";
 import { Button, Chip } from "@heroui/react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
@@ -34,24 +34,21 @@ function UserRequestHistory() {
       }
     };
 
+    const getFulfilledAndCanceledBloodRequest = async () => {
+      try {
+        const response = await api.get("/fulfilledandcancelled-blood-request");
+        setBloodRequests(response.data.data);
+      } catch (error) {
+        console.error(
+          "Error fetching blood requests:",
+          error.response?.data?.message || error.message,
+        );
+      }
+    };
+
+    getFulfilledAndCanceledBloodRequest();
     getProfile();
   }, [navigate]);
-
-  useEffect(() => {
-    const getBloodRequests = async () => {
-    try {
-      const response = await api.get("/all-blood-request");
-      setBloodRequests(response.data.data);
-    } catch (error) {
-      console.error(
-        "Error fetching blood requests:",
-        error.response?.data?.message || error.message,
-      );
-    }
-  };
-
-  getBloodRequests();
-  }, [])
 
   return (
     <>
@@ -88,7 +85,6 @@ function UserRequestHistory() {
             ) : (
               <div className="my-4 grid lg:grid-cols-3 gap-5 my-10">
                 {bloodRequests
-                  .filter((data) => data.status !== "active")
                   .map((data) => (
                     <div
                       key={data._id}
@@ -113,7 +109,7 @@ function UserRequestHistory() {
                         <p className="flex items-center">
                           {data.urgency == "Normal" ? (
                             <Chip
-                              className="uppercase mr-2 bg-green-950 text-green-500 border border-green-500"
+                              className="uppercase mx-2 bg-green-950 text-green-500 border border-green-500"
                               title="Urgency"
                             >
                               <MinusCircle className=" mr-1 w-3" />
@@ -121,7 +117,7 @@ function UserRequestHistory() {
                             </Chip>
                           ) : data.urgency == "Urgent" ? (
                             <Chip
-                              className="uppercase mr-2 bg-yellow-950 text-yellow-500 border border-yellow-500"
+                              className="uppercase mx-2 bg-yellow-950 text-yellow-500 border border-yellow-500"
                               title="Urgency"
                             >
                               <TriangleAlert className=" mr-1 w-3" />
@@ -129,22 +125,14 @@ function UserRequestHistory() {
                             </Chip>
                           ) : (
                             <Chip
-                              className="uppercase mr-2 bg-red-950 text-red-500 border border-red-500"
+                              className="uppercase mx-2 bg-red-950 text-red-500 border border-red-500"
                               title="Urgency"
                             >
                               <Siren className=" mr-1 w-3" />
                               {data.urgency}
                             </Chip>
                           )}
-                          {data.status == "active" ? (
-                            <Chip
-                              className="mx-2 bg-green-950 text-green-500 border border-green-500"
-                              title="Status"
-                            >
-                              <CircleFill className="mr-1 w-3" />
-                              {data.status}
-                            </Chip>
-                          ) : data.status == "fulfilled" ? (
+                          { data.status == "fulfilled" ? (
                             <Chip
                               className=" mr-2 bg-gray-950 text-gray-500 border border-gray-500"
                               title="Status"

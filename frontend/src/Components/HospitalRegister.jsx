@@ -1,37 +1,39 @@
 import React from "react";
 import Logo from "../assets/logo.png";
-import {
-  Button,
-} from "@heroui/react";
-import { useForm } from "react-hook-form"
+import { Button } from "@heroui/react";
+import { useForm } from "react-hook-form";
 import { Link, useNavigate } from "react-router-dom";
-import { Toolbox } from 'lucide-react';
+import { Toolbox } from "lucide-react";
 import api from "../api/api";
+import getLocation from "../api/getLocaton";
 
 function HospitalRegister() {
+  const navigate = useNavigate();
 
-     const navigate = useNavigate();
-    
-      const {
-        register,
-        handleSubmit,
-        reset,
-        watch,
-        formState: { errors, isSubmitting },
-      } = useForm()
-    
-      // submit data
-     const hospitalSubmit = async (data) => {
-      try {
-        const response = await api.post("/register-hospital", data);
-        alert(response.data.message)
-        reset();
-        navigate('/');
-      } catch (error) {
-        alert(error.response?.data?.message || "Something went wrong");
-      }
-    };
-    
+  const {
+    register,
+    handleSubmit,
+    reset,
+    watch,
+    formState: { errors, isSubmitting },
+  } = useForm();
+
+  const hospitalSubmit = async (data) => {
+    try {
+      const location = await getLocation();
+      const requestData = {
+        ...data,
+        location,
+      };
+      const response = await api.post("/register-hospital", requestData);
+      alert(response.data.message);
+      reset();
+      navigate("/");
+    } catch (error) {
+      alert(error.response?.data?.message || "Something went wrong");
+    }
+  };
+
   return (
     <>
       <div className="form relative z-10 p-8 w-full rounded-xl bg-[var(--bg-box-color)] ">
@@ -40,14 +42,19 @@ function HospitalRegister() {
           Register Your Hospital
         </h1>
         <p className="my-4">
-          Register your hospital with Global Blood Donor Alliance to connect with blood donors, manage blood requests, and provide important hospital and emergency information.
+          Register your hospital with Global Blood Donor Alliance to connect
+          with blood donors, manage blood requests, and provide important
+          hospital and emergency information.
         </p>
         <form
           className="flex flex-col gap-4"
           method="POST"
           onSubmit={handleSubmit(hospitalSubmit)}
         >
-          <h1 className="customFont flex items-center"><Toolbox className="text-[var(--primary-color)] mr-4" />Hospital Services</h1> 
+          <h1 className="customFont flex items-center">
+            <Toolbox className="text-[var(--primary-color)] mr-4" />
+            Hospital Services
+          </h1>
 
           {/* Hospital Name */}
           <div className="lg:grid lg:grid-cols-1">
@@ -65,14 +72,17 @@ function HospitalRegister() {
                 This field is required
               </small>
             )}
-          </div> 
+          </div>
           <div className="lg:grid lg:grid-cols-2 gap-4">
             {/* Hospital Type */}
             <div>
               <label htmlFor="hospitalType">
                 Hospital Type <span className="text-red-500">*</span>
               </label>
-              <select id="hospitalType" {...register("hospitalType", { required: true })}>
+              <select
+                id="hospitalType"
+                {...register("hospitalType", { required: true })}
+              >
                 <option value="">Hospital Type</option>
                 <option value="government">Government</option>
                 <option value="private">Private</option>
@@ -143,7 +153,8 @@ function HospitalRegister() {
             {/* Hospital Emergency Mobile Number */}
             <div>
               <label htmlFor="hospitalEmergencyPhoneNo">
-                Hospital Emergency Phone Number <span className="text-red-500">*</span>
+                Hospital Emergency Phone Number{" "}
+                <span className="text-red-500">*</span>
               </label>
               <input
                 type="text"
@@ -250,7 +261,10 @@ function HospitalRegister() {
             )}
           </div>
 
-          <h1 className="customFont flex items-center"><Toolbox className="text-[var(--primary-color)] mr-4" />Hospital Administrator</h1> 
+          <h1 className="customFont flex items-center">
+            <Toolbox className="text-[var(--primary-color)] mr-4" />
+            Hospital Administrator
+          </h1>
           <div className="lg:grid lg:grid-cols-1 gap-4">
             {/* Admin Name */}
             <div>
@@ -271,7 +285,7 @@ function HospitalRegister() {
             </div>
           </div>
           <div className="lg:grid lg:grid-cols-2 gap-4">
-            {/* Admin Email */}         
+            {/* Admin Email */}
             <div>
               <label htmlFor="adminEmail">
                 Admin Email <span className="text-red-500">*</span>
@@ -324,7 +338,7 @@ function HospitalRegister() {
                 </small>
               )}
             </div>
-            
+
             {/* Confirm Password */}
             <div className="mt-4 md:mt-0">
               <label htmlFor="Cpassword">
@@ -344,81 +358,83 @@ function HospitalRegister() {
             </div>
           </div>
 
-          <h1 className="customFont flex items-center"><Toolbox className="text-[var(--primary-color)] mr-4" />Hospital Services</h1> 
+          <h1 className="customFont flex items-center">
+            <Toolbox className="text-[var(--primary-color)] mr-4" />
+            Hospital Services
+          </h1>
           {/* Services */}
           <div className="lg:grid lg:grid-cols-2 gap-2">
-              <div className="bg-[var(--bg-color)] rounded-xl flex items-center">
-                <input
-                  type="checkbox"
-                  id="emergency"
-                  value="24/7 Emergency"
-                  {...register("services")}
-                />
-                <label htmlFor="emergency">24/7 Emergency</label>
-              </div>
+            <div className="bg-[var(--bg-color)] rounded-xl flex items-center">
+              <input
+                type="checkbox"
+                id="emergency"
+                value="24/7 Emergency"
+                {...register("services")}
+              />
+              <label htmlFor="emergency">24/7 Emergency</label>
+            </div>
 
-              <div className="bg-[var(--bg-color)] rounded-xl flex items-center">
-                <input
-                  type="checkbox"
-                  id="bloodTransfusion"
-                  value="Blood Transfusion"
-                  {...register("services")}
-                />
-                <label htmlFor="bloodTransfusion">Blood Transfusion</label>
-              </div>
+            <div className="bg-[var(--bg-color)] rounded-xl flex items-center">
+              <input
+                type="checkbox"
+                id="bloodTransfusion"
+                value="Blood Transfusion"
+                {...register("services")}
+              />
+              <label htmlFor="bloodTransfusion">Blood Transfusion</label>
+            </div>
 
-              <div className="bg-[var(--bg-color)] rounded-xl flex items-center">
-                <input
-                  type="checkbox"
-                  id="bloodBank"
-                  value="Blood Bank"
-                  {...register("services")}
-                />
-                <label htmlFor="bloodBank">Blood Bank</label>
-              </div>
+            <div className="bg-[var(--bg-color)] rounded-xl flex items-center">
+              <input
+                type="checkbox"
+                id="bloodBank"
+                value="Blood Bank"
+                {...register("services")}
+              />
+              <label htmlFor="bloodBank">Blood Bank</label>
+            </div>
 
-              <div className="bg-[var(--bg-color)] rounded-xl flex items-center">
-                <input
-                  type="checkbox"
-                  id="ICU"
-                  value="ICU"
-                  {...register("services")}
-                />
-                <label htmlFor="ICU">ICU</label>
-              </div>
+            <div className="bg-[var(--bg-color)] rounded-xl flex items-center">
+              <input
+                type="checkbox"
+                id="ICU"
+                value="ICU"
+                {...register("services")}
+              />
+              <label htmlFor="ICU">ICU</label>
+            </div>
 
-              <div className="bg-[var(--bg-color)] rounded-xl flex items-center">
-                <input
-                  type="checkbox"
-                  id="ambulance"
-                  value="Ambulance"
-                  {...register("services")}
-                />
-                <label htmlFor="ambulance">Ambulance</label>
-              </div>
+            <div className="bg-[var(--bg-color)] rounded-xl flex items-center">
+              <input
+                type="checkbox"
+                id="ambulance"
+                value="Ambulance"
+                {...register("services")}
+              />
+              <label htmlFor="ambulance">Ambulance</label>
+            </div>
 
-              <div className="bg-[var(--bg-color)] rounded-xl flex items-center">
-                <input
-                  type="checkbox"
-                  id="laboratory"
-                  value="Laboratory"
-                  {...register("services")}
-                />
-                <label htmlFor="laboratory">Laboratory</label>
-              </div>
+            <div className="bg-[var(--bg-color)] rounded-xl flex items-center">
+              <input
+                type="checkbox"
+                id="laboratory"
+                value="Laboratory"
+                {...register("services")}
+              />
+              <label htmlFor="laboratory">Laboratory</label>
+            </div>
 
-              <div className="bg-[var(--bg-color)] rounded-xl flex items-center">
-                <input
-                  type="checkbox"
-                  id="surgery"
-                  value="Surgery"
-                  {...register("services")}
-                />
-                <label htmlFor="surgery">Surgery</label>
-              </div>
+            <div className="bg-[var(--bg-color)] rounded-xl flex items-center">
+              <input
+                type="checkbox"
+                id="surgery"
+                value="Surgery"
+                {...register("services")}
+              />
+              <label htmlFor="surgery">Surgery</label>
+            </div>
           </div>
-          
-          
+
           <div>
             <label className="flex items-center flex-wrap">
               <input

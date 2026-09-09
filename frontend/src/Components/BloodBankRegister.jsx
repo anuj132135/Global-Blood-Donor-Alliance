@@ -5,6 +5,7 @@ import { useForm } from "react-hook-form";
 import { Link, useNavigate } from "react-router-dom";
 import { Droplet } from "lucide-react";
 import api from "../api/api";
+import getLocation from "../api/getLocaton";
 
 function BloodBankRegister() {
   const navigate = useNavigate();
@@ -20,7 +21,12 @@ function BloodBankRegister() {
   // submit data
   const onSubmit = async (data) => {
     try {
-      const response = await api.post("/register-bloodbank", data);
+      const location = await getLocation();
+      const requestData = {
+        ...data,
+        location,
+      };
+      const response = await api.post("/register-bloodbank", requestData);
       alert(response.data.message);
       reset();
       navigate("/");
@@ -29,20 +35,6 @@ function BloodBankRegister() {
     }
   };
 
-  // date of birth input
-  const today = new Date();
-
-  const minDate = new Date(
-    today.getFullYear() - 65,
-    today.getMonth(),
-    today.getDate(),
-  );
-
-  const maxDate = new Date(
-    today.getFullYear() - 18,
-    today.getMonth(),
-    today.getDate(),
-  );
 
   return (
     <>
@@ -384,8 +376,15 @@ function BloodBankRegister() {
               <label htmlFor="bloodTesting">Blood Testing</label>
             </div>
             <div className="bg-[var(--bg-color)] rounded-xl flex items-center">
-              <input type="checkbox" id="bloodComponentSeparation" value="Blood Component Separation" {...register("services")} />
-              <label htmlFor="bloodComponentSeparation">Blood Component Separation</label>
+              <input
+                type="checkbox"
+                id="bloodComponentSeparation"
+                value="Blood Component Separation"
+                {...register("services")}
+              />
+              <label htmlFor="bloodComponentSeparation">
+                Blood Component Separation
+              </label>
             </div>
             <div className="bg-[var(--bg-color)] rounded-xl flex items-center">
               <input
@@ -403,19 +402,38 @@ function BloodBankRegister() {
                 value="Emergency Blood Supply"
                 {...register("services")}
               />
-              <label htmlFor="emergencyBloodSupply">Emergency Blood Supply</label>
+              <label htmlFor="emergencyBloodSupply">
+                Emergency Blood Supply
+              </label>
             </div>
             <div className="bg-[var(--bg-color)] rounded-xl flex items-center">
-              <input type="checkbox" id="PlasmaCollection" value="Plasma Collection" {...register("services")} />
+              <input
+                type="checkbox"
+                id="PlasmaCollection"
+                value="Plasma Collection"
+                {...register("services")}
+              />
               <label htmlFor="PlasmaCollection">Plasma Collection</label>
             </div>
             <div className="bg-[var(--bg-color)] rounded-xl flex items-center">
-              <input type="checkbox" id="plateletCollection" value="Platelet Collection" {...register("services")} />
+              <input
+                type="checkbox"
+                id="plateletCollection"
+                value="Platelet Collection"
+                {...register("services")}
+              />
               <label htmlFor="plateletCollection">Platelet Collection</label>
             </div>
             <div className="bg-[var(--bg-color)] rounded-xl flex items-center">
-              <input type="checkbox" id="mobileBloodDonationCamp" value="Mobile Blood Donation Camp" {...register("services")} />
-              <label htmlFor="mobileBloodDonationCamp">Mobile Blood Donation Camp</label>
+              <input
+                type="checkbox"
+                id="mobileBloodDonationCamp"
+                value="Mobile Blood Donation Camp"
+                {...register("services")}
+              />
+              <label htmlFor="mobileBloodDonationCamp">
+                Mobile Blood Donation Camp
+              </label>
             </div>
           </div>
 
@@ -432,12 +450,10 @@ function BloodBankRegister() {
                 to="/terms-and-conditions"
                 className="text-red-500 underline"
               >
-                
                 Terms & Conditions
               </Link>
               &nbsp; and &nbsp;
               <Link to="/privacy-policy" className="text-red-500 underline">
-                
                 Privacy Policy
               </Link>
               .
