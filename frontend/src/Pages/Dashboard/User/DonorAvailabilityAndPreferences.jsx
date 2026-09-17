@@ -54,6 +54,7 @@ function DonorAvailabilityAndPreferences() {
     if (user) {
       reset({
         donationRadius: user?.donationRadius,
+        availableForDonation: user?.availableForDonation ?? false,
       });
     }
   }, [user, reset]);

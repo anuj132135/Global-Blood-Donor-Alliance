@@ -6,10 +6,9 @@ const userSchema = mongoose.Schema(
       type: String,
       default: null,
     },
-    donor: {
-      type: String,
-      enum: ["active", "inactive"],
-      default: "inactive",
+    donorActive: {
+      type: Boolean,
+      default: false,
     },
     fullname: {
       type: String,

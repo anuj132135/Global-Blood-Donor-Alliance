@@ -44,7 +44,7 @@ function CurrentBloodRequest() {
       }
     };
 
-    const getActiveBloodRequests = async () => {
+    const getActiveAndScheduledBloodRequest = async () => {
       try {
         const response = await api.get("/active-blood-request");
         setBloodRequests(response.data.data);
@@ -56,11 +56,9 @@ function CurrentBloodRequest() {
       }
     };
 
-    getActiveBloodRequests()
+    getActiveAndScheduledBloodRequest();
     getProfile();
-
-  }, [navigate]);
-
+  }, [navigate, bloodRequests]);
 
   const handleDelete = async (id) => {
     const confirmDelete = window.confirm(
@@ -121,6 +119,7 @@ function CurrentBloodRequest() {
             ) : (
               <div className="my-4 grid lg:grid-cols-3 gap-5 my-10">
                 {bloodRequests
+                  .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
                   .map((data) => (
                     <div
                       key={data._id}
@@ -179,6 +178,14 @@ function CurrentBloodRequest() {
                           ) : data.status == "fulfilled" ? (
                             <Chip
                               className=" mr-2 bg-gray-950 text-gray-500 border border-gray-500"
+                              title="Status"
+                            >
+                              <CheckCircle className=" mr-1 w-3" />
+                              {data.status}
+                            </Chip>
+                          ): data.status == "scheduled" ? (
+                            <Chip
+                              className=" mr-2 bg-yellow-950 text-yellow-500 border border-yellow-500"
                               title="Status"
                             >
                               <CheckCircle className=" mr-1 w-3" />

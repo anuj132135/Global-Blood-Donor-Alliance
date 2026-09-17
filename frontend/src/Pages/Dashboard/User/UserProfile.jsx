@@ -1,5 +1,5 @@
 import { CircleFill } from "@gravity-ui/icons";
-import { Avatar, Badge, Chip } from "@heroui/react";
+import { Avatar, Badge, Chip, Switch } from "@heroui/react";
 import {
   Calendar,
   Camera,
@@ -11,10 +11,39 @@ import {
 import React, { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import api from "../../../api/api";
+import { Controller, useForm } from "react-hook-form";
 
 function UserProfile() {
   const user = useSelector((state) => state.user.value);
   const [bloodRequests, setBloodRequests] = useState([]);
+
+  const {
+    handleSubmit,
+    control,
+    reset,
+    formState: { errors, isSubmitting },
+  } = useForm({
+    defaultValues: {
+      donorActive: user?.donorActive ?? false,
+    },
+  });
+
+  useEffect(() => {
+    if (user) {
+      reset({
+        donorActive: user?.donorActive ?? false,
+      });
+    }
+  }, [user, reset]);
+
+  const onSubmit = async (data) => {
+    try {
+      const response = await api.put(`/profile/update/${user._id}`, data);
+      alert(response.data.message);
+    } catch (error) {
+      alert("Update failed:", error);
+    }
+  };
 
   useEffect(() => {
     const getBloodRequests = async () => {
@@ -51,12 +80,35 @@ function UserProfile() {
             <h1 className="text-4xl customFont my-4 mb-0 text-center lg:text-left">
               {user?.fullname}
             </h1>
-            
-            <Chip className="bg-red-950 text-white mx-auto lg:mx-0 my-2">
-              <CircleFill className="text-red-500 w-2 m-1" />
-              Blood Group{" "}
-              <b className="text-red-300">&nbsp; {user?.bloodGroup}</b>
-            </Chip>
+
+            <div className="flex items-center justify-center">
+              <Chip className="bg-red-950 text-white mx-auto lg:mx-0 my-2">
+                <CircleFill className="text-red-500 w-2 m-1" />
+                Blood Group
+                <b className="text-red-300">&nbsp; {user?.bloodGroup}</b>
+              </Chip>
+              {user?.donorId && 
+                <Controller
+                  name="donorActive"
+                  control={control}
+                  render={({ field }) => (
+                    <Switch
+                      className="mx-4"
+                      isSelected={field.value}
+                      onChange={field.onChange}
+                      onClick={handleSubmit(onSubmit)}
+                    >
+                      <Switch.Content>
+                        <Chip className="bg-blue-950 text-white mx-auto lg:mx-0 my-2 w-30">
+                          <CircleFill className="text-blue-500 w-2 m-1" />
+                          {field.value ? "Active Donor" : "Active Patient"}
+                        </Chip>
+                      </Switch.Content>
+                    </Switch>
+                  )}
+                />
+              }
+            </div>
 
             {user?.donorId != null ? (
               <>

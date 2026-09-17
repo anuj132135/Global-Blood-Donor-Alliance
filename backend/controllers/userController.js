@@ -34,7 +34,7 @@ const registerUser = async (req, res) => {
     }
     if (mobileExist) {
       return res.status(500).json({
-        message: "Mobile No. already exists",
+      message: "Mobile No. already exists",     
       });
     }
 
@@ -233,6 +233,28 @@ const becomeDonor = async (req, res) => {
   }
 };
 
+const getDonor = async (req, res) => {
+    try {
+      const user = req.user;
+  
+      const getData = await User.find({
+        // donor: { $ne: null }
+        donor: null
+      },
+    {
+      fullname:1,
+      location:1,
+    });
+  
+      res.status(201).json({
+        data: getData,
+      });
+    } catch (error) {
+      res.status(500).json({
+        message: error.message,
+      });
+    }
+};
 // exports.deleteUser = async (req, res) => {
 //   try {
 //     await User.findByIdAndDelete(req.params.id);
@@ -274,4 +296,5 @@ module.exports = {
   logout,
   updateUser,
   becomeDonor,
+  getDonor
 };

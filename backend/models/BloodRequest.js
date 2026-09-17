@@ -61,6 +61,7 @@ const bloodRequestSchema = mongoose.Schema(
         "active",
         "fulfilled",
         "cancelled",
+        "scheduled"
       ],
       default: "active",
     },

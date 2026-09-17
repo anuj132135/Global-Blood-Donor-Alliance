@@ -27,7 +27,6 @@ function UserRegister() {
         location,
       };
       const response = await api.post("/register", requestData);
-      console.log("hello")
       alert(response.data.message);
       reset();
       navigate("/");

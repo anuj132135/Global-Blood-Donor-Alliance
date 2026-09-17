@@ -7,6 +7,7 @@ const createDonation = async (req, res) => {
       bloodGroup,
       unitsDonated,
       donationDate,
+      location
     } = req.body;
 
     const donor = req.user;
@@ -23,14 +24,13 @@ const createDonation = async (req, res) => {
       bloodGroup,
       unitsDonated,
       donationDate,
+      location
     });
 
     res.status(201).json({
       message: "Donation created successfully",
     });
   } catch (error) {
-    console.error("Create Donation Error:", error);
-
     res.status(500).json({
       message: error.message,
     });
@@ -38,7 +38,7 @@ const createDonation = async (req, res) => {
 };
 
 
-const getDonationHistory = async (req, res) => {
+const getDonation = async (req, res) => {
   try {
     const donor = req.user;
 
@@ -48,15 +48,16 @@ const getDonationHistory = async (req, res) => {
       });
     }
 
-    const donations = await Donation.find({
+    const donation = await Donation.findOne({
       donorId: donor._id,
+      status: "scheduled"
     })
       .populate("requestId")
       .sort({ donationDate: -1 });
 
     res.status(200).json({
       success: true,
-      data: donations,
+      data: donation,
     });
   } catch (error) {
     console.error("Get Donation History Error:", error);
@@ -188,7 +189,7 @@ const cancelDonation = async (req, res) => {
 
 module.exports = {
   createDonation,
-  getDonationHistory,
+  getDonation,
   getDonationById,
   updateDonationStatus,
   cancelDonation,

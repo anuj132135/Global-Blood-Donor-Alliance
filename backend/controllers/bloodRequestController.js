@@ -66,12 +66,12 @@ const getBloodRequest = async (req, res) => {
   }
 };
 
-const getActiveBloodRequest = async (req, res) => {
+const getActiveAndScheduledBloodRequest = async (req, res) => {
   try {
     const user = req.user;
 
     const getData = await BloodRequest.find({
-      status: "active",
+      status: { $in: ["active", "scheduled"] },
     });
 
     res.status(201).json({
@@ -124,10 +124,41 @@ const deleteBloodRequest = async (req, res) => {
   }
 };
 
+const updateBloodRequest = async (req, res) => {
+  try {
+    const bloodRequest = await BloodRequest.findByIdAndUpdate(
+      req.params.id,
+      req.body,
+      {
+        new: true,
+        runValidators: true,
+      },
+    );
+
+    if (!bloodRequest) {
+      return res.status(404).json({
+        message: "Blood Request not found ",
+      });
+    }
+
+    res.status(200).json({
+      message: "Blood Request updated successfully",
+      bloodRequest,
+    });
+  } catch (error) {
+    console.error("Update blood Request error:", error);
+
+    res.status(500).json({
+      message: error.message,
+    });
+  }
+};
+
 module.exports = {
   createBloodRequest,
   getBloodRequest,
   getFulfilledAndCanceledBloodRequest,
   deleteBloodRequest,
-  getActiveBloodRequest,
+  getActiveAndScheduledBloodRequest,
+  updateBloodRequest,
 };
