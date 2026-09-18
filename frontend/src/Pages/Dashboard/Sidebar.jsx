@@ -16,12 +16,12 @@ import {
 } from "lucide-react";
 import React from "react";
 import { Link, NavLink } from "react-router-dom";
-import api from "../../../api/api";
+import api from "../../api/api";
 import { useSelector } from "react-redux";
 import { Pulse } from "@gravity-ui/icons";
 
 
-function UserSidebar() {
+function Sidebar() {
   const user = useSelector((state) => state.user.value);
 
   const handleLogout = async () => {
@@ -103,7 +103,7 @@ function UserSidebar() {
                           : "inline-block px-5 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
                       }
                     >
-                      <HeartPulse />
+                      <Droplet />
                     </NavLink>
                   </li>
                 )}
@@ -243,7 +243,7 @@ function UserSidebar() {
                           ? "inline-block px-5 bg-red-500 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
                           : "inline-block px-5 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
                       }>
-                          <HeartPulse className="inline-block mr-2" />
+                          <Droplet className="inline-block mr-2" />
                           Current Blood Request
                         </NavLink>
                       </li>
@@ -326,4 +326,4 @@ function UserSidebar() {
   );
 }
 
-export default UserSidebar;
+export default Sidebar;

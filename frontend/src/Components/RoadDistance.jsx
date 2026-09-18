@@ -8,7 +8,8 @@ export const getRoadDistance = async (userLocation, requestLocation) => {
 
     const url =
       `https://router.project-osrm.org/route/v1/driving/` +
-      `${userLng},${userLat};${requestLng},${requestLat}?overview=false`;
+      `${userLng},${userLat};${requestLng},${requestLat}` +
+      `?overview=full&geometries=geojson`;
 
     const response = await fetch(url);
     const data = await response.json();
@@ -17,7 +18,12 @@ export const getRoadDistance = async (userLocation, requestLocation) => {
       return null;
     }
 
-    return data.routes[0].distance / 1000;
+    const route = data.routes[0];
+    return {
+      distance: route.distance / 1000,
+      duration: route.duration / 60,
+      geometry: route.geometry,
+    };
   } catch (error) {
     console.error("OSRM Error:", error);
     return null;

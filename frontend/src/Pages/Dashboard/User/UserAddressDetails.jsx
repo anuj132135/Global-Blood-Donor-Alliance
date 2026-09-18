@@ -7,9 +7,9 @@ import api from "../../../api/api";
 import { setUser } from "../../../Authentication/authSlice";
 import { setLoader } from "../../../Authentication/loaderSlice";
 import Header from "../../../Components/Header";
-import UserSidebar from "./UserSidebar";
-import UserHeader from "./UserHeader";
-import UserProfile from "./UserProfile";
+import Sidebar from "../Sidebar";
+import ManageProfileHeader from "../ManageProfileHeader";
+import Profile from "../Profile";
 import Footer from "../../../Components/Footer";
 
 function UserAddressDetails() {
@@ -68,12 +68,12 @@ function UserAddressDetails() {
       <Header />
       <main className="flex">
         {/* Side Bar */}
-        <UserSidebar />
+        <Sidebar />
         <div className="w-full">
           {/* Manage Profile */}
-          <UserHeader />
+          <ManageProfileHeader />
           {/* User Proflle */}
-          <UserProfile />
+          <Profile />
           {/* User Address details */}
           <section
             className="m-4 lg:m-8 p-4 bg-[var(--bg-box-color)] rounded-xl"

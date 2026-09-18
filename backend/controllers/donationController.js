@@ -1,14 +1,10 @@
 const Donation = require("../models/Donation");
+const BloodRequest = require("../models/BloodRequest");
 
 const createDonation = async (req, res) => {
   try {
-    const {
-      requestId,
-      bloodGroup,
-      unitsDonated,
-      donationDate,
-      location
-    } = req.body;
+    const { requestId, bloodGroup, unitsDonated, donationDate, location } =
+      req.body;
 
     const donor = req.user;
 
@@ -18,13 +14,16 @@ const createDonation = async (req, res) => {
       });
     }
 
+    const otp = Math.floor(100000 + Math.random() * 900000).toString();
+
     const donation = await Donation.create({
       donorId: donor._id,
       requestId,
       bloodGroup,
       unitsDonated,
       donationDate,
-      location
+      location,
+      otp,
     });
 
     res.status(201).json({
@@ -37,8 +36,7 @@ const createDonation = async (req, res) => {
   }
 };
 
-
-const getDonation = async (req, res) => {
+const getDonationforDonor = async (req, res) => {
   try {
     const donor = req.user;
 
@@ -50,9 +48,10 @@ const getDonation = async (req, res) => {
 
     const donation = await Donation.findOne({
       donorId: donor._id,
-      status: "scheduled"
+      status: "scheduled",
     })
       .populate("requestId")
+      .populate("donorId")
       .sort({ donationDate: -1 });
 
     res.status(200).json({
@@ -69,6 +68,54 @@ const getDonation = async (req, res) => {
   }
 };
 
+const getDonationforPatient = async (req, res) => {
+  try {
+    const patient = req.user;
+
+    if (!patient) {
+      return res.status(401).json({
+        success: false,
+        message: "User not authenticated",
+      });
+    }
+    const bloodRequest = await BloodRequest.findOne({
+      requesterId: patient._id,
+    }).sort({ createdAt: -1 });
+
+    if (!bloodRequest) {
+      return res.status(404).json({
+        success: false,
+        message: "No blood request found",
+      });
+    }
+
+    const donation = await Donation.findOne({
+      requestId: bloodRequest._id,
+      status: "scheduled",
+    })
+      .populate("requestId")
+      .populate("donorId")
+      .sort({ donationDate: -1 });
+
+    if (!donation) {
+      return res.status(404).json({
+        success: false,
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      data: donation,
+    });
+  } catch (error) {
+    console.error("Get Donation Error:", error);
+
+    res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
 
 const getDonationById = async (req, res) => {
   try {
@@ -97,17 +144,12 @@ const getDonationById = async (req, res) => {
   }
 };
 
-
 const updateDonationStatus = async (req, res) => {
   try {
     const { id } = req.params;
     const { status } = req.body;
 
-    const allowedStatus = [
-      "scheduled",
-      "completed",
-      "cancelled",
-    ];
+    const allowedStatus = ["scheduled", "completed", "cancelled"];
 
     if (!allowedStatus.includes(status)) {
       return res.status(400).json({
@@ -126,7 +168,7 @@ const updateDonationStatus = async (req, res) => {
       {
         new: true,
         runValidators: true,
-      }
+      },
     );
 
     if (!donation) {
@@ -148,23 +190,20 @@ const updateDonationStatus = async (req, res) => {
   }
 };
 
-
 const cancelDonation = async (req, res) => {
   try {
     const { id } = req.params;
 
     const donation = await Donation.findOneAndUpdate(
       {
-        _id: id,
-        donorId: req.user._id,
-        status: "scheduled",
+        requestId: id,
       },
       {
         status: "cancelled",
       },
       {
         new: true,
-      }
+      },
     );
 
     if (!donation) {
@@ -186,11 +225,54 @@ const cancelDonation = async (req, res) => {
   }
 };
 
+const otpMatch = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { otp } = req.body;
+
+    if (!id || !otp) {
+      return res.status(400).json({
+        message: "Request ID and OTP are required",
+      });
+    }
+
+    const donation = await Donation.findOne({ requestId: id });
+
+    if (!donation) {
+      return res.status(404).json({
+        message: "Request ID not found",
+      });
+    }
+
+    if (donation.otp !== otp) {
+      return res.status(400).json({
+        message: "Invalid OTP",
+      });
+    }
+
+    donation.otp = undefined;
+    donation.status = "completed";
+
+    await donation.save();
+
+    return res.status(200).json({
+      message: "OTP verified successfully",
+    });
+  } catch (error) {
+    console.error("OTP Match Error:", error);
+
+    return res.status(500).json({
+      message: "Server error",
+    });
+  }
+};
 
 module.exports = {
   createDonation,
-  getDonation,
+  getDonationforDonor,
   getDonationById,
   updateDonationStatus,
   cancelDonation,
+  getDonationforPatient,
+  otpMatch,
 };

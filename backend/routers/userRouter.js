@@ -5,10 +5,10 @@ const authMiddleware = require("../middleware/authMiddleware");
 const  {registerUser, getProfile, loginUser, logout, updateUser, becomeDonor, getDonor} = require("../controllers/userController");
 const { registerHospital, getHospitalProfile, loginHospital } = require("../controllers/hospitalController");
 const hospitalAuthMiddleware = require("../middleware/hospitalAuthMiddleware");
-const { createBloodRequest, getBloodRequest, deleteBloodRequest, getActiveAndScheduledBloodRequest, getFulfilledAndCanceledBloodRequest, updateBloodRequest } = require("../controllers/bloodRequestController");
+const { createBloodRequest, getBloodRequest, deleteBloodRequest, getActiveAndScheduledBloodRequest, getFulfilledAndCanceledBloodRequest, updateBloodRequest, BloodRequestStatusCancel, BloodRequestStatusfulfilled } = require("../controllers/bloodRequestController");
 const { registerBloodBank, loginBloodBank, getBloodBankProfile } = require("../controllers/bloodBankController");
 const bloodBankAuthMiddleware = require("../middleware/bloodBankAuthMiddleware");
-const { createDonation, getDonation } = require("../controllers/donationController");
+const { createDonation, cancelDonation, getDonationforDonor, getDonationforPatient, otpMatch } = require("../controllers/donationController");
 const { createContact } = require("../controllers/ContactController");
 
 // user Route
@@ -35,11 +35,15 @@ router.get("/all-blood-request",authMiddleware, getBloodRequest);
 router.get("/active-blood-request",authMiddleware, getActiveAndScheduledBloodRequest);
 router.get("/fulfilledandcancelled-blood-request",authMiddleware, getFulfilledAndCanceledBloodRequest);
 router.put("/blood-request/update/:id", authMiddleware, updateBloodRequest);
-router.delete("/delete-bloodrequest/:id", deleteBloodRequest);
+router.put("/blood-request/cancel/:id", authMiddleware, BloodRequestStatusCancel);
+router.put("/blood-request/fulfill/:id", authMiddleware, BloodRequestStatusfulfilled);
 
 // Donation Route
 router.post("/create-donation",authMiddleware, createDonation);
-router.get("/get-donation",authMiddleware, getDonation);
+router.get("/get-donation-donor",authMiddleware, getDonationforDonor);
+router.get("/get-donation-patient",authMiddleware, getDonationforPatient);
+router.put("/update-status/:id",authMiddleware, cancelDonation);
+router.put("/donation/otp/:id",authMiddleware, otpMatch);
 
 // Contact Route
 router.post("/create-contact", createContact);

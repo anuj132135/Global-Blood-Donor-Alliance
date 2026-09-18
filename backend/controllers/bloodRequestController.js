@@ -70,7 +70,9 @@ const getActiveAndScheduledBloodRequest = async (req, res) => {
   try {
     const user = req.user;
 
-    const getData = await BloodRequest.find({
+    const getData = await BloodRequest.find(
+      {requesterId: user._id},
+      {
       status: { $in: ["active", "scheduled"] },
     });
 
@@ -154,6 +156,69 @@ const updateBloodRequest = async (req, res) => {
   }
 };
 
+const BloodRequestStatusCancel = async (req, res) => {
+  try {
+    const bloodRequest = await BloodRequest.findByIdAndUpdate(
+      req.params.id,
+      {
+        status: "cancelled",
+      },
+      {
+        new: true,
+        runValidators: true,
+      },
+    );
+
+    if (!bloodRequest) {
+      return res.status(404).json({
+        message: "Blood Request not found ",
+      });
+    }
+
+    res.status(200).json({
+      message: "Blood Request updated successfully",
+      bloodRequest,
+    });
+  } catch (error) {
+    console.error("Update blood Request error:", error);
+
+    res.status(500).json({
+      message: error.message,
+    });
+  }
+};
+const BloodRequestStatusfulfilled = async (req, res) => {
+  try {
+    const bloodRequest = await BloodRequest.findByIdAndUpdate(
+      req.params.id,
+      {
+        status: "fulfilled",
+      },
+      {
+        new: true,
+        runValidators: true,
+      },
+    );
+
+    if (!bloodRequest) {
+      return res.status(404).json({
+        message: "Blood Request not found ",
+      });
+    }
+
+    res.status(200).json({
+      message: "Blood Request updated successfully",
+      bloodRequest,
+    });
+  } catch (error) {
+    console.error("Update blood Request error:", error);
+
+    res.status(500).json({
+      message: error.message,
+    });
+  }
+};
+
 module.exports = {
   createBloodRequest,
   getBloodRequest,
@@ -161,4 +226,6 @@ module.exports = {
   deleteBloodRequest,
   getActiveAndScheduledBloodRequest,
   updateBloodRequest,
+  BloodRequestStatusCancel,
+  BloodRequestStatusfulfilled
 };

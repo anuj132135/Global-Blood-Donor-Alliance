@@ -49,6 +49,9 @@ const donationSchema = new mongoose.Schema(
       enum: ["scheduled", "completed", "cancelled"],
       default: "scheduled",
     },
+    otp: {
+      type: String,
+    }
 
   },
   {

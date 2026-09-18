@@ -16,7 +16,6 @@ body{
     --primary-color: #F53A3F;
     --bg-color: #120B0B;
     --bg-box-color: #291c1a;
-    /* --bg-box-color: #1E1514; */
     --text-color: white;
 }
 ::selection{

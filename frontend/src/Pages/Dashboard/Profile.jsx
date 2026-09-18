@@ -10,10 +10,10 @@ import {
 } from "lucide-react";
 import React, { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
-import api from "../../../api/api";
+import api from "../../api/api";
 import { Controller, useForm } from "react-hook-form";
 
-function UserProfile() {
+function Profile() {
   const user = useSelector((state) => state.user.value);
   const [bloodRequests, setBloodRequests] = useState([]);
 
@@ -176,4 +176,4 @@ function UserProfile() {
   );
 }
 
-export default UserProfile;
+export default Profile;

@@ -13,9 +13,9 @@ import api from "../../../api/api";
 import { setUser } from "../../../Authentication/authSlice";
 import { setLoader } from "../../../Authentication/loaderSlice";
 import Header from "../../../Components/Header";
-import UserSidebar from "./UserSidebar";
-import UserHeader from "./UserHeader";
-import UserProfile from "./UserProfile";
+import Sidebar from "../Sidebar";
+import ManageProfileHeader from "../ManageProfileHeader";
+import Profile from "../Profile";
 import Footer from "../../../Components/Footer";
 import {
   Bell,
@@ -69,12 +69,12 @@ function Notifications() {
       <Header />
       <main className="flex">
         {/* Side Bar */}
-        <UserSidebar />
+        <Sidebar />
         <div className="w-full">
           {/* Manage Profile */}
-          <UserHeader />
+          <ManageProfileHeader />
           {/* User Proflle */}
-          <UserProfile />
+          <Profile />
           {/* Notifications */}
           <section
             className="m-4 lg:m-8 p-4 bg-[var(--bg-box-color)] rounded-xl"

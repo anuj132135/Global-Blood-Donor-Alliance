@@ -2,6 +2,7 @@ import { Avatar, Badge, Button, Drawer } from "@heroui/react";
 import {
   Bell,
   ChevronsRight,
+  Droplet,
   HeartPulse,
   History,
   LogOut,
@@ -14,9 +15,9 @@ import {
 import React from "react";
 import { useSelector } from "react-redux";
 import { Link, NavLink } from "react-router-dom";
-import api from "../../../api/api";
+import api from "../../api/api";
 
-function UserHeader() {
+function ManageProfileHeader() {
   const user = useSelector((state) => state.user.value);
 
   const handleLogout = async () => {
@@ -123,7 +124,7 @@ function UserHeader() {
                                   : "inline-block px-5 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
                               }
                             >
-                              <HeartPulse className="mr-2 inline-block" />
+                              <Droplet className="mr-2 inline-block" />
                               Current Blood Request
                             </NavLink>
                           </li>
@@ -248,4 +249,4 @@ function UserHeader() {
   );
 }
 
-export default UserHeader;
+export default ManageProfileHeader;
