@@ -34,7 +34,7 @@ const registerUser = async (req, res) => {
     }
     if (mobileExist) {
       return res.status(500).json({
-      message: "Mobile No. already exists",     
+        message: "Mobile No. already exists",
       });
     }
 
@@ -96,8 +96,7 @@ const registerUser = async (req, res) => {
     });
 
     res.status(201).json({
-      // user: register,
-      // token: generateToken,
+      role: "User",
       message: "user registered successfully!",
     });
   } catch (err) {
@@ -144,8 +143,7 @@ const loginUser = async (req, res) => {
     });
 
     res.status(200).json({
-      // user: user,
-      // token: generateToken,
+      role: "User",
       message: "You are loggedin successfully!",
     });
   } catch (err) {
@@ -234,27 +232,67 @@ const becomeDonor = async (req, res) => {
 };
 
 const getDonor = async (req, res) => {
-    try {
-      const user = req.user;
-  
-      const getData = await User.find({
+  try {
+    const user = req.user;
+
+    const getData = await User.find(
+      {
         // donor: { $ne: null }
-        donor: null
+        donor: null,
       },
-    {
-      fullname:1,
-      location:1,
+      {
+        fullname: 1,
+        location: 1,
+      },
+    );
+
+    res.status(201).json({
+      data: getData,
     });
-  
-      res.status(201).json({
-        data: getData,
+  } catch (error) {
+    res.status(500).json({
+      message: error.message,
+    });
+  }
+};
+
+const searchDonor = async (req, res) => {
+  try {
+    const { bloodGroup, country, state, hospital, city } = req.query;
+
+    const filter = {
+      donorActive: true,
+    };
+
+    if (bloodGroup) filter.bloodGroup = bloodGroup;
+    if (country) filter.country = country;
+    if (state) filter.state = state;
+    if (hospital) filter.hospital = hospital;
+
+    if (city) {
+      filter.city = { $regex: city, $options: "i" };
+    }
+
+    const search = await User.find(filter);
+
+    if(search.length == 0){
+      res.status(200).json({
+        message: "Donor not available",
+        data: search,
       });
-    } catch (error) {
-      res.status(500).json({
-        message: error.message,
+    }else{
+      res.status(200).json({
+        message: "Donor list retrieved successfully",
+        data: search,
       });
     }
+  } catch (error) {
+    res.status(500).json({
+      message: error.message,
+    });
+  }
 };
+
 // exports.deleteUser = async (req, res) => {
 //   try {
 //     await User.findByIdAndDelete(req.params.id);
@@ -296,5 +334,6 @@ module.exports = {
   logout,
   updateUser,
   becomeDonor,
-  getDonor
+  getDonor,
+  searchDonor,
 };

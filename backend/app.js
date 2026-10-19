@@ -1,5 +1,6 @@
 const express = require("express");
 const userRoutes = require("./routers/userRouter");
+const hostpitalRoutes = require("./routers/hospitalRouter");
 const cors = require("cors");
 const cookieParser = require("cookie-parser");
 require("dotenv").config();
@@ -13,6 +14,7 @@ app.use(cookieParser());
 app.use(express.json());
 // app.use("/uploads", express.static("uploads"));
 app.use("/auth/api", userRoutes);
+app.use("/hospital/api", hostpitalRoutes);
 // app.use("/", (req, res) => {
 //   res.send("this is running");
 // });

@@ -9,14 +9,16 @@ import {
   Siren,
 } from "lucide-react";
 import React, { useEffect, useState } from "react";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import { setUser } from "../../Authentication/authSlice";
 import api from "../../api/api";
 import { Controller, useForm } from "react-hook-form";
 
 function Profile() {
   const user = useSelector((state) => state.user.value);
+  const hospital = useSelector((state) => state.hospital.value);
   const [bloodRequests, setBloodRequests] = useState([]);
-
+  const dispatch = useDispatch();
   const {
     handleSubmit,
     control,
@@ -39,6 +41,7 @@ function Profile() {
   const onSubmit = async (data) => {
     try {
       const response = await api.put(`/profile/update/${user._id}`, data);
+      dispatch(setUser(response.data.user));
       alert(response.data.message);
     } catch (error) {
       alert("Update failed:", error);
@@ -59,6 +62,7 @@ function Profile() {
     };
 
     getBloodRequests();
+    
   }, []);
 
   return (
@@ -69,7 +73,7 @@ function Profile() {
             <Avatar className="w-[10rem] h-[10rem] border-2">
               <Avatar.Image src="" />
               <Avatar.Fallback className="text-5xl bg-green-950 text-white">
-                {user?.fullname?.charAt(0)}
+                {user?.fullname?.charAt(0) || hospital?.hospitalName?.charAt(0)}
               </Avatar.Fallback>
             </Avatar>
             <Badge className="w-10 h-10 bg-[var(--primary-color)]">
@@ -78,16 +82,18 @@ function Profile() {
           </Badge.Anchor>
           <div className="mx-6 flex flex-col">
             <h1 className="text-4xl customFont my-4 mb-0 text-center lg:text-left">
-              {user?.fullname}
+              {user?.fullname || hospital?.hospitalName}
             </h1>
 
             <div className="flex items-center justify-center">
-              <Chip className="bg-red-950 text-white mx-auto lg:mx-0 my-2">
-                <CircleFill className="text-red-500 w-2 m-1" />
-                Blood Group
-                <b className="text-red-300">&nbsp; {user?.bloodGroup}</b>
-              </Chip>
-              {user?.donorId && 
+              {user && (
+                <Chip className="bg-red-950 text-white mx-auto lg:mx-0 my-2">
+                  <CircleFill className="text-red-500 w-2 m-1" />
+                  Blood Group
+                  <b className="text-red-300">&nbsp; {user?.bloodGroup}</b>
+                </Chip>
+              )}
+              {user?.donorId && (
                 <Controller
                   name="donorActive"
                   control={control}
@@ -107,7 +113,7 @@ function Profile() {
                     </Switch>
                   )}
                 />
-              }
+              )}
             </div>
 
             {user?.donorId != null ? (
@@ -125,7 +131,22 @@ function Profile() {
                   Donor ID: <span className="text-white">{user?.donorId}</span>
                 </small>
               </>
-            ) : null}
+            ) : (hospital != null ? (
+              <>
+                {hospital?.isVarified === false ? (
+                  <Chip className="bg-yellow-950 text-yellow-300 m-auto lg:m-0 my-3">
+                    <ShieldAlert /> Pending Verification
+                  </Chip>
+                ) : (
+                  <Chip className="bg-green-950 text-green-300 m-auto lg:m-0 my-3">
+                    <ShieldCheck /> Varified Hospital
+                  </Chip>
+                )}
+                <small className="text-gray-400 text-center lg:text-left my-2">
+                  Hospital ID: <span className="text-white">{hospital?.regNumber}</span>
+                </small>
+              </>
+            ): null)}
           </div>
         </div>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-0 my-4 lg:my-0">
@@ -142,8 +163,7 @@ function Profile() {
             <Siren className="text-green-500 bg-green-950 w-10 h-10 p-2 rounded-xl" />
             <h1 className="customFont text-3xl">
               {
-                bloodRequests.filter((data) => data.urgency === "Emergency")
-                  .length
+                bloodRequests.filter((data) => data.urgency === "Emergency").length
               }
             </h1>
             <small className="uppercase text-[12px] text-center text-gray-400 font-bold">
@@ -165,7 +185,7 @@ function Profile() {
           </div>
           <div className="hover:outline hover:outline-yellow-500  flex flex-col justify-around items-center p-4 h-full w-35 rounded-xl bg-[var(--bg-color)]">
             <ShieldCheck className="text-yellow-500 bg-yellow-950 w-10 h-10 p-2 rounded-xl" />
-            <h1 className="customFont text-3xl">45</h1>
+            <h1 className="customFont text-3xl"></h1>
             <small className="uppercase text-[12px] text-center text-gray-400 font-bold">
               Total Donation
             </small>

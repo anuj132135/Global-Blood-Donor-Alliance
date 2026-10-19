@@ -1,5 +1,6 @@
 const Donation = require("../models/Donation");
 const BloodRequest = require("../models/BloodRequest");
+const User = require("../models/User");
 
 const createDonation = async (req, res) => {
   try {
@@ -119,12 +120,13 @@ const getDonationforPatient = async (req, res) => {
 
 const getDonationById = async (req, res) => {
   try {
-    const { id } = req.params;
+    const donor = req.user;
 
-    const donation = await Donation.findOne({
-      _id: id,
-      donorId: req.user._id,
-    }).populate("requestId");
+    const donation = await Donation.find({
+      donorId: donor,
+    })
+      .populate("requestId")
+      .populate("donorId");
 
     if (!donation) {
       return res.status(404).json({
@@ -193,22 +195,27 @@ const updateDonationStatus = async (req, res) => {
 const cancelDonation = async (req, res) => {
   try {
     const { id } = req.params;
+    const user = req.user;
 
     const donation = await Donation.findOneAndUpdate(
       {
         requestId: id,
+        donorId: user._id,
       },
       {
-        status: "cancelled",
+        $set: {
+          status: "cancelled",
+        },
       },
       {
         new: true,
-      },
+      }
     );
 
     if (!donation) {
       return res.status(404).json({
-        message: "Donation not found or cannot be cancelled",
+        success: false,
+        message: "Donation not found",
       });
     }
 
@@ -252,6 +259,14 @@ const otpMatch = async (req, res) => {
 
     donation.otp = undefined;
     donation.status = "completed";
+
+    await User.findByIdAndUpdate(
+    donation.donorId,
+    {
+        $inc: { totalDonation: 1 },
+        $set: { lastDonation: new Date() }
+    }
+);
 
     await donation.save();
 

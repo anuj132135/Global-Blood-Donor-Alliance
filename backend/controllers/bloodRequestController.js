@@ -70,13 +70,29 @@ const getActiveAndScheduledBloodRequest = async (req, res) => {
   try {
     const user = req.user;
 
-    const getData = await BloodRequest.find(
-      {requesterId: user._id},
-      {
+    const getData = await BloodRequest.find({
+      requesterId: user._id,
       status: { $in: ["active", "scheduled"] },
     });
 
-    res.status(201).json({
+    res.status(200).json({
+      data: getData,
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: error.message,
+    });
+  }
+};
+
+const donationRequest = async (req, res) => {
+  try {
+    const getData = await BloodRequest.find({
+      status: "active",
+      requesterId: { $ne: req.user._id },
+    });
+
+    res.status(200).json({
       data: getData,
     });
   } catch (error) {
@@ -107,17 +123,21 @@ const getFulfilledAndCanceledBloodRequest = async (req, res) => {
 const deleteBloodRequest = async (req, res) => {
   try {
     const { id } = req.params;
+    const user = req.user;
 
-    const deleteData = await BloodRequest.deleteOne({ _id: id });
+    const deleteData = await BloodRequest.deleteOne({
+      _id: id,
+      requesterId: user._id,
+    });
 
     if (deleteData.deletedCount === 0) {
       return res.status(404).json({
-        message: "User not found",
+        message: "Blood request not found",
       });
     }
 
     res.status(200).json({
-      message: "User deleted successfully",
+      message: "Blood request deleted successfully",
     });
   } catch (error) {
     res.status(500).json({
@@ -187,6 +207,7 @@ const BloodRequestStatusCancel = async (req, res) => {
     });
   }
 };
+
 const BloodRequestStatusfulfilled = async (req, res) => {
   try {
     const bloodRequest = await BloodRequest.findByIdAndUpdate(
@@ -225,7 +246,8 @@ module.exports = {
   getFulfilledAndCanceledBloodRequest,
   deleteBloodRequest,
   getActiveAndScheduledBloodRequest,
+  donationRequest,
   updateBloodRequest,
   BloodRequestStatusCancel,
-  BloodRequestStatusfulfilled
+  BloodRequestStatusfulfilled,
 };

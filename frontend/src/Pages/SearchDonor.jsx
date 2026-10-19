@@ -25,12 +25,19 @@ import { MapContainer, Marker, Popup, TileLayer, useMap } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
+import FindDonorSkeleton from "../Skeleton/FindDonorSkeleton";
 import { setUser } from "../Authentication/authSlice";
+import { setHospital } from "../Authentication/hospitalAuthSlice";
 import { setLoader } from "../Authentication/loaderSlice";
 import api from "../api/api";
+import hospitalApi from "../api/hosptialApi";
 
 function SearchDonor() {
   const user = useSelector((state) => state.user.value);
+  const hospital = useSelector((state) => state.hospital.value);
+  const loader = useSelector((state) => state.loader.value);
+  const role = localStorage.getItem("role");
+
   const [donor, setDonor] = useState([]);
   const dispatch = useDispatch();
 
@@ -44,17 +51,36 @@ function SearchDonor() {
   } = useForm();
 
   useEffect(() => {
-    const getProfile = async () => {
-      try {
-        const response = await api.get("/profile");
-        dispatch(setUser(response.data.user));
-      } catch (error) {
-        dispatch(setUser(null));
-      } finally {
-        dispatch(setLoader(false));
-      }
-    };
+    if (role === "User") {
+      const getProfile = async () => {
+        try {
+          const response = await api.get("/profile");
+          dispatch(setUser(response.data.user));
+        } catch (error) {
+          dispatch(setUser(null));
+        } finally {
+          dispatch(setLoader(false));
+        }
+      };
 
+      getProfile();
+    } else if (role === "Hospital") {
+      const getHospitalProfile = async () => {
+        try {
+          const response = await hospitalApi.get("/hospital-profile");
+          dispatch(setHospital(response.data.hospital));
+        } catch (error) {
+          dispatch(setHospital(null));
+        } finally {
+          dispatch(setLoader(false));
+        }
+      };
+
+      getHospitalProfile();
+    }
+  }, [dispatch]);
+
+  useEffect(() => {
     const getDonor = async () => {
       try {
         const response = await api.get("/all-donor");
@@ -68,11 +94,12 @@ function SearchDonor() {
     };
 
     getDonor();
-    getProfile();
   }, [navigate]);
 
   const onSubmit = (data) => console.log(data);
-  return (
+  return loader === true ? (
+    <FindDonorSkeleton />
+  ) : (
     <>
       {/* header */}
       <Header />
@@ -81,23 +108,14 @@ function SearchDonor() {
         className="lg:w-[80%] mx-auto px-4 py-10 lg:flex justify-center items-center"
         data-aos="fade-up"
       >
-        <div className="text-center lg:text-left">
-          <h1 className="text-4xl customFont my-4">
+        <div className="text-center">
+          <h1 className="text-5xl customFont my-4">
             Find a Blood Donor Near You
           </h1>
           <p>
             Find compatible blood donors based on blood group and location.
             Connect with available donors when you need blood.
           </p>
-        </div>
-        <div className="flex my-4">
-          <Button className="lg:mx-2 mr-1 bg-transparent text-gray-200 border border-gray-500 hover:border-[var(--primary-color)] hover:text-[var(--text-color)]">
-            <MapPin />
-            Nearby Donors
-          </Button>
-          <Button className="lg:mx-2 bg-[var(--primary-color)] hover:bg-red-700">
-            <Siren /> Emergency Request
-          </Button>
         </div>
       </section>
 
@@ -314,7 +332,10 @@ function SearchDonor() {
       {/* map */}
       <section className="my-8 mx-2 " data-aos="fade-up">
         <MapContainer
-          center={[user?.location?.coordinates[1], user?.location?.coordinates[0]]}
+          // center={[
+          //   user?.location?.coordinates[1],
+          //   user?.location?.coordinates[0],
+          // ]}
           zoom={13}
           className="w-[100%] h-100 lg:w-[80%] mx-auto rounded-xl"
         >
@@ -324,7 +345,13 @@ function SearchDonor() {
           />
 
           {donor.map((data) => (
-            <Marker key={data._id} position={[data.location.coordinates[1], data.location.coordinates[0]]}>
+            <Marker
+              key={data._id}
+              position={[
+                data.location.coordinates[1],
+                data.location.coordinates[0],
+              ]}
+            >
               <Popup>{data.fullname}</Popup>
             </Marker>
           ))}

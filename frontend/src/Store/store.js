@@ -1,12 +1,12 @@
-import { configureStore } from '@reduxjs/toolkit'
+import { configureStore } from "@reduxjs/toolkit";
 import authReducer from "../Authentication/authSlice";
-import loaderReducer from "../Authentication/loaderSlice"
-import  hospitalAuthSliceReduces  from '../Authentication/hospitalAuthSlice';
+import loaderReducer from "../Authentication/loaderSlice";
+import hospitalAuthSliceReducer from "../Authentication/hospitalAuthSlice";
 
 export default configureStore({
   reducer: {
     user: authReducer,
     loader: loaderReducer,
-    hospital: hospitalAuthSliceReduces
-  }
-})
+    hospital: hospitalAuthSliceReducer,
+  },
+});

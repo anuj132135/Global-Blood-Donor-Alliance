@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import Header from "../Components/Header";
 import Footer from "../Components/Footer";
 import { Chip } from "@heroui/react";
@@ -17,8 +17,52 @@ import {
 } from "@gravity-ui/icons";
 import {Accordion} from "@heroui/react";
 import api from "../api/api";
+import { useDispatch, useSelector } from "react-redux";
+import { setUser } from "../Authentication/authSlice";
+import { setLoader } from "../Authentication/loaderSlice";
+import { setHospital } from "../Authentication/hospitalAuthSlice";
+import hospitalApi from "../api/hosptialApi";
+import ContactSkeleton from "../Skeleton/ContactSkeleton";
 
 function contact() {
+
+  const user = useSelector((state) => state.user.value);
+    const hospital = useSelector((state) => state.hospital.value);
+    const loader = useSelector((state) => state.loader.value);
+    const role = localStorage.getItem("role");
+  
+    const dispatch = useDispatch();
+  
+    useEffect(() => {
+      if (role === "User") {
+        const getProfile = async () => {
+          try {
+            const response = await api.get("/profile");
+            dispatch(setUser(response.data.user));
+          } catch (error) {
+            dispatch(setUser(null));
+          } finally {
+            dispatch(setLoader(false));
+          }
+        };
+        getProfile();
+      } else if (role === "Hospital") {
+        const getHospitalProfile = async () => {
+          try {
+            const response = await hospitalApiz.get("/hospital-profile");
+            dispatch(setHospital(response.data.hospital));
+          } catch (error) {
+            dispatch(setHospital(null));
+          } finally {
+            dispatch(setLoader(false));
+          }
+        };
+  
+        getHospitalProfile();
+      }
+    }, [dispatch]);
+  
+
   const {
     register,
     handleSubmit,
@@ -73,7 +117,9 @@ function contact() {
   },
 ];
 
-  return (
+  return loader === true ? (
+    <ContactSkeleton />
+  ) : (
     
     <>
       <Header />
@@ -184,9 +230,9 @@ function contact() {
             </form>
           </div>
         </section>
-        <section className=" text-center my-12 mx-4">
+        <section className=" text-center my-12 mx-4" >
           <Chip className=" uppercase bg-transparent text-[var(--primary-color)] border border-[var(--primary-color)] my-4">HELP & INFORMATION</Chip>
-          <h1 className="customFont text-5xl ">Frequently Asked Questions</h1>
+          <h1 className="customFont text-5xl " id="faq">Frequently Asked Questions</h1>
           <p className="text-sm my-4 lg:px-100">Quick answers to common questions about donation, requests, and our alliance network.</p>
            <Accordion className="w-[50%] mx-auto my-10 ">
             {items.map((item, index) => (

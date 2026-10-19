@@ -20,6 +20,13 @@ import UserRequestHistory from "./Pages/Dashboard/User/UserRequestHistory";
 import DonationRequest from "./Pages/Dashboard/User/DonationRequest";
 import Notifications from "./Pages/Dashboard/User/Notifications";
 import NotFound from "./Pages/NotFound";
+import HospitalProfileInformation from "./Pages/Dashboard/Hospital/HospitalProfileInformation"
+import HospitalAddressDetails from "./Pages/Dashboard/Hospital/HospitalAddressDetails";
+import MedicalServices from "./Pages/Dashboard/Hospital/MedicalServices";
+import HospitalBloodServices from "./Pages/Dashboard/Hospital/HospitalBloodServices";
+import HospitalBloodRequest from "./Pages/Dashboard/Hospital/HospitalBloodRequest";
+import HospitalAdminInfo from "./Pages/Dashboard/Hospital/HospitalAdminInfo";
+import HospitalNotifications from "./Pages/Dashboard/Hospital/HospitalNotifications";
 
 function App() {
   return (
@@ -36,7 +43,7 @@ function App() {
       <Route path="/search-donor" element={<SearchDonor/>}/>
       <Route path="/search-blood-bank" element={<SearchBloodBank/>}/>
 
-      <Route path="/manage-profile/user-profile-informarion" element={<UserProfileInformation/>}/>
+      <Route path="/manage-profile/user-profile-information" element={<UserProfileInformation/>}/>
       <Route path="/manage-profile/user-medical-information" element={<UserMedicalInformation/>}/>
       <Route path="/manage-profile/user-address-details" element={<UserAddressDetails/>}/>
       <Route path="/manage-profile/current-blood-request" element={<CurrentBloodRequest/>}/>
@@ -45,6 +52,15 @@ function App() {
       <Route path="/manage-profile/request-history" element={<UserRequestHistory/>}/>
       <Route path="/manage-profile/donation-request" element={<DonationRequest/>}/>
       <Route path="/manage-profile/notifications" element={<Notifications/>}/>
+
+      <Route path="/manage-profile/hospital-profile-information" element={<HospitalProfileInformation/>}/>
+      <Route path="/manage-profile/hospital-address-details" element={<HospitalAddressDetails/>}/>
+      <Route path="/manage-profile/hospital-medical-services" element={<MedicalServices/>}/>
+      <Route path="/manage-profile/hospital-blood-services" element={<HospitalBloodServices/>}/>
+      <Route path="/manage-profile/hospital-blood-request" element={<HospitalBloodRequest/>}/>
+      <Route path="/manage-profile/hospital-admin-information" element={<HospitalAdminInfo/>}/>
+      <Route path="/manage-profile/hospital-notifications" element={<HospitalNotifications/>}/>
+
       <Route path="*" element={<NotFound/>}/>
       
     </Routes>

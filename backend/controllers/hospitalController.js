@@ -24,7 +24,7 @@ const registerHospital = async (req, res) => {
       password,
       Cpassword,
       services,
-      terms
+      terms,
     } = req.body;
 
     const emailExist = await Hospital.findOne({ hospitalEmail });
@@ -51,6 +51,13 @@ const registerHospital = async (req, res) => {
 
     const otp = Math.floor(100000 + Math.random() * 900000).toString();
 
+    const bloodStatus = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"].map(
+      (bloodGroup) => ({
+        bloodGroup,
+        status: "Available",
+      }),
+    );
+
     const register = await Hospital.create({
       hospitalName,
       hospitalType,
@@ -67,9 +74,10 @@ const registerHospital = async (req, res) => {
       adminName,
       adminEmail,
       adminPhone,
-      password : hashPassword,
+      password: hashPassword,
       services,
       terms,
+      bloodStatus,
       otp,
       otpExpiry: Date.now() + 10 * 60 * 1000,
     });
@@ -83,7 +91,7 @@ const registerHospital = async (req, res) => {
     const generateToken = jwt.sign(
       {
         id: register._id,
-        type: "Hospital"
+        type: "Hospital",
       },
       process.env.JWT_SECRET,
       { expiresIn: "7d" },
@@ -97,9 +105,9 @@ const registerHospital = async (req, res) => {
     });
 
     res.status(201).json({
+      role: "Hospital",
       message: "Hospital registered successfully!",
-    })
-    
+    });
   } catch (err) {
     res.status(500).json({
       message: err.message,
@@ -119,10 +127,10 @@ const loginHospital = async (req, res) => {
       });
     }
 
-    const verify = await bcrypt.compare(password, hospital.password)
+    const verify = await bcrypt.compare(password, hospital.password);
 
-    if(!verify){
-        return res.status(400).json({
+    if (!verify) {
+      return res.status(400).json({
         message: "Invalid Credentials",
       });
     }
@@ -130,7 +138,7 @@ const loginHospital = async (req, res) => {
     const generateToken = jwt.sign(
       {
         id: hospital._id,
-        type: "Hospital"
+        type: "Hospital",
       },
       process.env.JWT_SECRET,
       { expiresIn: "7d" },
@@ -144,8 +152,9 @@ const loginHospital = async (req, res) => {
     });
 
     res.status(200).json({
+      role: "Hospital",
       message: "You are loggedin successfully!",
-    })
+    });
   } catch (err) {
     res.status(500).json({
       message: err.message,
@@ -160,7 +169,30 @@ const getHospitalProfile = async (req, res) => {
   });
 };
 
+const updateHospital = async (req, res) => {
+  try {
+    const hospital = await Hospital.findByIdAndUpdate(req.params.id, req.body, {
+      new: true,
+      runValidators: true,
+    });
 
+    if (!hospital) {
+      return res.status(404).json({
+        message: "Hospital not found ",
+      });
+    }
+    res.status(200).json({
+      message: "Profile updated successfully",
+      hospital,
+    });
+  } catch (error) {
+    console.error("Update user error:", error);
+
+    res.status(500).json({
+      message: error.message,
+    });
+  }
+};
 
 // const uploadImage = async (req, res) => {
 //   res.status(200).json({
@@ -187,4 +219,9 @@ const getHospitalProfile = async (req, res) => {
 // };
 
 // module.exports = { registerUser, loginUser, getProfile, uploadImage };
-module.exports = { registerHospital, getHospitalProfile , loginHospital};
+module.exports = {
+  registerHospital,
+  getHospitalProfile,
+  loginHospital,
+  updateHospital,
+};

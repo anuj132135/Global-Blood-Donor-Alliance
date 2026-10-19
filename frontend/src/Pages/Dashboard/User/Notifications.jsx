@@ -34,8 +34,11 @@ import {
   TriangleAlert,
 } from "lucide-react";
 import { Button, Chip } from "@heroui/react";
+import ProfileSkeleton from "../../../Skeleton/ProfileSkeleton";
 
 function Notifications() {
+  const loader = useSelector((state) => state.loader.value);
+
   const dispatch = useDispatch();
 
   const navigate = useNavigate();
@@ -64,7 +67,9 @@ function Notifications() {
     formState: { errors, isSubmitting },
   } = useForm();
 
-  return (
+  return loader === true ? (
+    <ProfileSkeleton />
+  ) : (
     <>
       <Header />
       <main className="flex">
@@ -238,8 +243,8 @@ function Notifications() {
                   </Dropdown>
                 </div>
                 <div className="flex justify-between">
-                    <p className="text-gray-400 text-sm mx-16 ">10 minutes ago</p>
-                    <MoveRight className="text-[var(--primary-color)] mr-4 cursor-pointer"/>
+                  <p className="text-gray-400 text-sm mx-16 ">10 minutes ago</p>
+                  <MoveRight className="text-[var(--primary-color)] mr-4 cursor-pointer" />
                 </div>
               </div>
               <div className=" border border-[var(--primary-color)] p-4 rounded-xl my-4">
@@ -285,8 +290,8 @@ function Notifications() {
                   </Dropdown>
                 </div>
                 <div className="flex justify-between">
-                    <p className="text-gray-400 text-sm mx-16 ">10 minutes ago</p>
-                    <MoveRight className="text-[var(--primary-color)] mr-4 cursor-pointer"/>
+                  <p className="text-gray-400 text-sm mx-16 ">10 minutes ago</p>
+                  <MoveRight className="text-[var(--primary-color)] mr-4 cursor-pointer" />
                 </div>
               </div>
               <div className=" border border-[var(--primary-color)] p-4 rounded-xl my-4">
@@ -332,8 +337,8 @@ function Notifications() {
                   </Dropdown>
                 </div>
                 <div className="flex justify-between">
-                    <p className="text-gray-400 text-sm mx-16 ">10 minutes ago</p>
-                    <MoveRight className="text-[var(--primary-color)] mr-4 cursor-pointer"/>
+                  <p className="text-gray-400 text-sm mx-16 ">10 minutes ago</p>
+                  <MoveRight className="text-[var(--primary-color)] mr-4 cursor-pointer" />
                 </div>
               </div>
             </div>

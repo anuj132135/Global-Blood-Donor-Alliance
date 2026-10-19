@@ -1,9 +1,8 @@
 import React, { useState } from "react";
-import { useForm } from "react-hook-form";
+import { set, useForm } from "react-hook-form";
 import { Link, useNavigate } from "react-router-dom";
 import "../Pages/UserReg.css";
 import api from "../api/api";
-import { Button } from "@heroui/react";
 import getLocation from "../api/getLocaton";
 
 function UserLogin() {
@@ -20,6 +19,7 @@ function UserLogin() {
   const onSubmit = async (data) => {
     try {
       const response = await api.post("/login", data);
+      localStorage.setItem("role",response.data.role);
       alert(response.data.message);
       reset();
       navigate("/");

@@ -19,6 +19,7 @@ import {
   Popup,
   Polyline,
 } from "react-leaflet";
+import L from "leaflet";
 import {
   ArrowRightLeft,
   ArrowUpDown,
@@ -50,9 +51,12 @@ import {
 import { Button, Chip } from "@heroui/react";
 import { getRoadDistance } from "../../../Components/RoadDistance";
 import getLocation from "../../../api/getLocaton";
+import ProfileSkeleton from "../../../Skeleton/ProfileSkeleton";
 
 function DonationRequest() {
   const user = useSelector((state) => state.user.value);
+    const loader = useSelector((state) => state.loader.value);
+  
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
@@ -62,6 +66,7 @@ function DonationRequest() {
   const [distances, setDistances] = useState([]);
   const [submittingId, setSubmittingId] = useState(null);
   const [copied, setCopied] = useState(false);
+  const role = localStorage.getItem("role");
 
   const {
     register,
@@ -89,7 +94,7 @@ function DonationRequest() {
   useEffect(() => {
     const getActiveBloodRequests = async () => {
       try {
-        const response = await api.get("/active-blood-request");
+        const response = await api.get("/donation-request");
         setBloodRequests(response.data.data);
       } catch (error) {
         console.error(
@@ -155,7 +160,12 @@ function DonationRequest() {
       setCopied(false);
     }, 2000);
   };
-  return (
+
+
+
+  return loader === true ? (
+    <ProfileSkeleton />
+  ) : (
     <>
       <Header />
       <main className="flex">
@@ -184,11 +194,7 @@ function DonationRequest() {
               </div>
             </div>
 
-            {bloodRequests.length === 0 ? (
-              <div className="text-center text-gray-400 font-bold text-xl my-30">
-                No Donation request available
-              </div>
-            ) : donation?.requestId?._id ? (
+            {donation?.requestId?._id ? (
               <div className="grid lg:grid-cols-3 lg:gap-5 my-10">
                 <div className="col-span-2">
                   <MapContainer
@@ -459,6 +465,10 @@ function DonationRequest() {
                     </div>
                   </div>
                 </div>
+              </div>
+            ) : bloodRequests.length === 0 ? (
+              <div className="text-center text-gray-400 font-bold text-xl my-30">
+                No Donation request available
               </div>
             ) : (
               <div className="grid lg:grid-cols-3 gap-5 my-10">

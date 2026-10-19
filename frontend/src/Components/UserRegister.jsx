@@ -27,6 +27,7 @@ function UserRegister() {
         location,
       };
       const response = await api.post("/register", requestData);
+      localStorage.setItem("role",response.data.role);
       alert(response.data.message);
       reset();
       navigate("/");

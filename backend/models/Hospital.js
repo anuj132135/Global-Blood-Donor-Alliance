@@ -108,7 +108,19 @@ const hospitalSchema = mongoose.Schema(
       ],
       default: [],
     },
-
+    bloodStatus: [
+      {
+        bloodGroup: {
+          type: String,
+          enum: ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"],
+        },
+        status: {
+          type: String,
+          enum: ["Available","Low", "Unavailable"],
+          default: "Available"
+        }
+      }
+    ],
     terms: {
       type: Boolean,
       required: true,

@@ -47,7 +47,8 @@ import {
   Popup,
   Polyline,
 } from "react-leaflet";
-import {InputOTP} from "@heroui/react";
+import { InputOTP } from "@heroui/react";
+import ProfileSkeleton from "../../../Skeleton/ProfileSkeleton";
 
 function CurrentBloodRequest() {
   const user = useSelector((state) => state.user.value);
@@ -58,6 +59,8 @@ function CurrentBloodRequest() {
   const [copied, setCopied] = useState(false);
   const [distances, setDistances] = useState([]);
   const [submittingId, setSubmittingId] = useState(null);
+      const loader = useSelector((state) => state.loader.value);
+  
 
   const {
     register,
@@ -99,7 +102,7 @@ function CurrentBloodRequest() {
     getActiveAndScheduledBloodRequest();
     getProfile();
   }, [navigate, bloodRequests]);
-  
+
   useEffect(() => {
     const donation = async () => {
       try {
@@ -130,7 +133,7 @@ function CurrentBloodRequest() {
 
   const handleDelete = async (id) => {
     const confirmDelete = window.confirm(
-      "Are you sure you want to delete this blood request?",
+      "Are you sure you want to cancel this blood request?",
     );
 
     if (!confirmDelete) {
@@ -139,29 +142,33 @@ function CurrentBloodRequest() {
 
     try {
       await api.put(`/blood-request/cancel/${id}`);
-      await api.put(`/update-status/${id}`);
 
       setBloodRequests((prevRequests) =>
         prevRequests.filter((request) => request._id !== id),
       );
 
-      alert("Blood request deleted successfully");
+      alert("Blood request cancelled successfully");
     } catch (error) {
-      alert(error.response?.data?.message || "Failed to delete blood request");
+      alert(error.response?.data?.message || "Failed to cancel blood request");
     }
   };
 
   const onSubmitOTP = async (data) => {
-      try {
-        const response = await api.put(`/donation/otp/${donation?.requestId?._id}`, data);
-        await api.put(`/blood-request/fulfill/${donation?.requestId?._id}`);
-        alert(response.data.message);
-        reset();
-      } catch (error) {
-        alert(error.response?.data?.message || error.message);
-      }
-  }
-  return (
+    try {
+      const response = await api.put(
+        `/donation/otp/${donation?.requestId?._id}`,
+        data,
+      );
+      await api.put(`/blood-request/fulfill/${donation?.requestId?._id}`);
+      alert(response.data.message);
+      reset();
+    } catch (error) {
+      alert(error.response?.data?.message || error.message);
+    }
+  };
+  return loader === true ? (
+    <ProfileSkeleton />
+  ) : (
     <>
       <Header />
       <main className="flex">
@@ -302,22 +309,55 @@ function CurrentBloodRequest() {
                         </span>
                       </div>
                     </div>
-                    <form onSubmit={handleSubmit(onSubmitOTP)} className="my-4 lg:grid grid-cols-3 gap-15">
-                      <InputOTP maxLength={6} className="my-4 lg:my-0 " {...register("otp", { required: true })} >
+                    <form
+                      onSubmit={handleSubmit(onSubmitOTP)}
+                      className="my-4 lg:grid grid-cols-3 gap-15"
+                    >
+                      <InputOTP
+                        maxLength={6}
+                        className="my-4 lg:my-0 "
+                        {...register("otp", { required: true })}
+                      >
                         <InputOTP.Group>
-                          <InputOTP.Slot index={0} className="bg-transparent border border-gray-500 text-[var(--text-color)]" />
-                          <InputOTP.Slot index={1} className="bg-transparent border border-gray-500 text-[var(--text-color)]" />
-                          <InputOTP.Slot index={2} className="bg-transparent border border-gray-500 text-[var(--text-color)]" />
+                          <InputOTP.Slot
+                            index={0}
+                            className="bg-transparent border border-gray-500 text-[var(--text-color)]"
+                          />
+                          <InputOTP.Slot
+                            index={1}
+                            className="bg-transparent border border-gray-500 text-[var(--text-color)]"
+                          />
+                          <InputOTP.Slot
+                            index={2}
+                            className="bg-transparent border border-gray-500 text-[var(--text-color)]"
+                          />
                         </InputOTP.Group>
                         <InputOTP.Separator className="bg-gray-500" />
                         <InputOTP.Group>
-                          <InputOTP.Slot index={3} className="bg-transparent border border-gray-500 text-[var(--text-color)]" />
-                          <InputOTP.Slot index={4} className="bg-transparent border border-gray-500 text-[var(--text-color)]" />
-                          <InputOTP.Slot index={5} className="bg-transparent border border-gray-500 text-[var(--text-color)]" />
+                          <InputOTP.Slot
+                            index={3}
+                            className="bg-transparent border border-gray-500 text-[var(--text-color)]"
+                          />
+                          <InputOTP.Slot
+                            index={4}
+                            className="bg-transparent border border-gray-500 text-[var(--text-color)]"
+                          />
+                          <InputOTP.Slot
+                            index={5}
+                            className="bg-transparent border border-gray-500 text-[var(--text-color)]"
+                          />
                         </InputOTP.Group>
                       </InputOTP>
-                      {errors.otp && <small className="text-red-500">This field is required</small>}
-                      <input type="submit" value={"Enter OTP"} className="cursor-pointer"/>
+                      {errors.otp && (
+                        <small className="text-red-500">
+                          This field is required
+                        </small>
+                      )}
+                      <input
+                        type="submit"
+                        value={"Enter OTP"}
+                        className="cursor-pointer"
+                      />
                     </form>
                   </div>
                 </div>
@@ -437,15 +477,7 @@ function CurrentBloodRequest() {
                           </h1>
                         </div>
                       </div>
-                      {/* <Chip
-                        className="bg-transparent text-white border-1 my-4 lg:mt-0 border-gray-500 cursor-pointer float-right"
-                        onClick={() => handleCopy(donation?.otp)}
-                      >
-                        {copied ? <Check size={16} /> : <Copy size={16} />}
-                        {copied ? "Copied!" : "Copy"}
-                        OTP:{" "}
-                        <b className="text-green-500 ml-1">{donation?.otp}</b>
-                      </Chip> */}
+                      
                     </div>
                     <p className="text-gray-400 my-2 text-sm/4 clear-both ">
                       <b>Descreption: </b>"

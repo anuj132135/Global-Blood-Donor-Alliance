@@ -1,19 +1,16 @@
 import React from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { Button } from "@heroui/react";
-import ThemeSwitcher from "./ThemeSwitcher";
 import api from "../api/api";
 import { useSelector } from "react-redux";
 import BloodRequest from "./BloodRequest";
 import BecomeDonor from "./BecomeDonor";
-import { Droplet, TrashIcon } from "lucide-react";
-import { useState } from "react";
+import { Bell, Droplet } from "lucide-react";
 
 function Header() {
-
-  const [active , setActive] = useState("inline-block")
   const user = useSelector((state) => state.user.value);
   const hospital = useSelector((state) => state.hospital.value);
+  const role = localStorage.getItem("role");
 
   const navigate = useNavigate();
 
@@ -24,7 +21,6 @@ function Header() {
       navigate("/user-login");
     }
   };
-
 
   return (
     <>
@@ -94,7 +90,7 @@ function Header() {
                         : "rounded-md px-3 py-2 text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-white"
                     }
                   >
-                    Home 
+                    Home
                   </NavLink>
                   <NavLink
                     to="/about"
@@ -171,9 +167,10 @@ function Header() {
               )}
 
               {user != null ? (
-                user?.donor !== "active" && 
-                <BecomeDonor className="w-full bg-[var(--primary-color)]" />
-              ) : (
+                user?.donorId === null && (
+                  <BecomeDonor className="w-full bg-[var(--primary-color)]" />
+                )
+              ) : hospital != null ? null : (
                 <Link to="/user-login">
                   <Button className="w-full bg-[var(--primary-color)]">
                     <Droplet />
@@ -189,23 +186,8 @@ function Header() {
                   type="button"
                   className="relative rounded-full p-1 text-gray-400 hover:text-white focus:outline-2 focus:outline-offset-2 focus:outline-indigo-500"
                 >
-                  <span className="absolute -inset-1.5"></span>
                   <span className="sr-only">View notifications</span>
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    data-slot="icon"
-                    aria-hidden="true"
-                    className="size-6"
-                  >
-                    <path
-                      d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
+                  {role === "User" ? <Link to={"/manage-profile/notifications"}><Bell/></Link> : <Link to={"/manage-profile/hospital-notifications"}><Bell/></Link>}
                 </button>
 
                 <el-dropdown className="relative ml-3">
@@ -221,22 +203,32 @@ function Header() {
 
                   <el-menu
                     anchor="bottom end"
-                    popover
                     className="w-48 origin-top-right rounded-md bg-[var(--bg-box-color)] py-1 outline -outline-offset-1 outline-white/10 transition transition-discrete [--anchor-gap:--spacing(2)] data-closed:scale-95 data-closed:transform data-closed:opacity-0 data-enter:duration-100 data-enter:ease-out data-leave:duration-75 data-leave:ease-in "
                     style={{ transition: "none" }}
                   >
-                    <Link
-                      to="/manage-profile/user-profile-informarion"
-                      className="block px-4 py-2 text-sm text-gray-300 focus:bg-white/5 focus:outline-hidden"
-                    >
-                      Your profile
-                    </Link>
-                    <Link
-                      to="#"
-                      className="block px-4 py-2 text-sm text-gray-300 focus:bg-white/5 focus:outline-hidden"
-                    >
-                      Settings
-                    </Link>
+                    {role === "User" ? (
+                      <Link
+                        to="/manage-profile/user-profile-information"
+                        className="block px-4 py-2 text-sm text-gray-300 focus:bg-white/5 focus:outline-hidden"
+                      >
+                        Your profile
+                      </Link>
+                    ) : role === "Hospital" ? (
+                      <Link
+                        to="/manage-profile/hospital-profile-information"
+                        className="block px-4 py-2 text-sm text-gray-300 focus:bg-white/5 focus:outline-hidden"
+                      >
+                        Your profile
+                      </Link>
+                    ) : (
+                      <Link
+                        to="/null"
+                        className="block px-4 py-2 text-sm text-gray-300 focus:bg-white/5 focus:outline-hidden"
+                      >
+                        Your profile
+                      </Link>
+                    )}
+
                     <Link
                       onClick={handleLogout}
                       className="block px-4 py-2 text-sm text-gray-300 focus:bg-white/5 focus:outline-hidden"
@@ -330,12 +322,12 @@ function Header() {
                 </Button>
               </>
             )}
-            
+
             {user != null ? (
-              user?.donor != "active" && (
+              user?.donorId != null && (
                 <BecomeDonor className="w-full bg-[var(--primary-color)]" />
               )
-            ) : (
+            ) : hospital != null ? null : (
               <Link to="/user-login">
                 <Button className="w-full bg-[var(--primary-color)]">
                   <Droplet />

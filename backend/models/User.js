@@ -58,6 +58,11 @@ const userSchema = mongoose.Schema(
       type: Date,
       trim: true,
     },
+    totalDonation: {
+      type: Number,
+      default: 0,
+      trim: true
+    },
     availableForDonation: {
       type: Boolean,
       default: false,

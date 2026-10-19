@@ -12,9 +12,11 @@ import Sidebar from "../Sidebar";
 import ManageProfileHeader from "../ManageProfileHeader";
 import Profile from "../Profile";
 import Footer from "../../../Components/Footer";
+import ProfileSkeleton from "../../../Skeleton/ProfileSkeleton";
 
 function UserMedicalInformation() {
   const user = useSelector((state) => state.user.value);
+  const loader = useSelector((state) => state.loader.value);
 
   const dispatch = useDispatch();
 
@@ -63,7 +65,9 @@ function UserMedicalInformation() {
     }
   };
 
-  return (
+  return loader === true ? (
+    <ProfileSkeleton />
+  ) : (
     <>
       <Header />
       <main className="flex">

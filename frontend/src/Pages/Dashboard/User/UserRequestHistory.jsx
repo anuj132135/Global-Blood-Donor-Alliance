@@ -12,9 +12,11 @@ import ManageProfileHeader from "../ManageProfileHeader";
 import Profile from "../Profile";
 import Footer from "../../../Components/Footer";
 import { CircleFill } from "@gravity-ui/icons";
+import ProfileSkeleton from "../../../Skeleton/ProfileSkeleton";
 
 function UserRequestHistory() {
   const user = useSelector((state) => state.user.value);
+    const loader = useSelector((state) => state.loader.value);
   const [bloodRequests, setBloodRequests] = useState([]);
 
   const dispatch = useDispatch();
@@ -50,7 +52,9 @@ function UserRequestHistory() {
     getProfile();
   }, [navigate]);
 
-  return (
+  return loader === true ? (
+    <ProfileSkeleton />
+  ) : (
     <>
       <Header />
       <main className="flex">

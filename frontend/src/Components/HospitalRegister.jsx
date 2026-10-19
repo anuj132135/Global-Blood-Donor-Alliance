@@ -1,11 +1,9 @@
-import React from "react";
 import Logo from "../assets/logo.png";
-import { Button } from "@heroui/react";
 import { useForm } from "react-hook-form";
 import { Link, useNavigate } from "react-router-dom";
 import { Toolbox } from "lucide-react";
-import api from "../api/api";
 import getLocation from "../api/getLocaton";
+import hospitalApi from "../api/hosptialApi";
 
 function HospitalRegister() {
   const navigate = useNavigate();
@@ -25,12 +23,14 @@ function HospitalRegister() {
         ...data,
         location,
       };
-      const response = await api.post("/register-hospital", requestData);
+      const response = await hospitalApi.post("/register-hospital",requestData);
+      localStorage.setItem("role",response.data.role);
       alert(response.data.message);
       reset();
       navigate("/");
     } catch (error) {
-      alert(error.response?.data?.message || "Something went wrong");
+      alert(error.response?.data?.message || "Something went wrong" );
+      console.log(error)
     }
   };
 

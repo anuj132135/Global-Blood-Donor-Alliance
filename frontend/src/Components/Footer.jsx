@@ -1,11 +1,14 @@
 import React from 'react'
 import logo from "../assets/logo.png"
+import { Mail, Phone } from 'lucide-react';
+import { Link} from "react-router-dom";
+
 
 function Footer() {
   return (
     <>
         <footer className='bg-[var(--bg-box-color)] p-8 lg:flex' data-aos="fade-up">
-            <div className='mx-2 my-8 md:w-[40%]'>
+            <div className='mx-2 my-8 md:w-[60%]'>
                 <img src={logo} className='w-20 my-8' alt="Logo" />
                 <h1 className='customFont text-4xl my-4'>Global Blood Donor Alliance</h1>
                 <p>Connecting blood donors, recipients, hospitals, and blood banks through a secure platform to make blood available when it matters most.</p>
@@ -24,25 +27,11 @@ function Footer() {
                 </div>
                 <div className="contacts ">
                     <h2 className='text-2xl my-8 font-bold'>Contact Information</h2>
-                    <p className='my-2'><svg viewBox="0 -2.5 20 20" className='inline-block mx-2' width="1rem" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" fill="#000000"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <title>email [#1573]</title> <desc>Created with Sketch.</desc> <defs> </defs> <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"> <g id="Dribbble-Light-Preview" transform="translate(-300.000000, -922.000000)" fill="#F53A3F"> <g id="icons" transform="translate(56.000000, 160.000000)"> <path d="M262,764.291 L254,771.318 L246,764.281 L246,764 L262,764 L262,764.291 Z M246,775 L246,766.945 L254,773.98 L262,766.953 L262,775 L246,775 Z M244,777 L264,777 L264,762 L244,762 L244,777 Z" id="email-[#1573]"> </path> </g> </g> </g> </g></svg><a href="">blooddonor@gmail.com</a></p>
-                    <p className='my-2'><svg viewBox="0 0 24 24" className='inline-block mx-2' width="1rem" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M3 5.5C3 14.0604 9.93959 21 18.5 21C18.8862 21 19.2691 20.9859 19.6483 20.9581C20.0834 20.9262 20.3009 20.9103 20.499 20.7963C20.663 20.7019 20.8185 20.5345 20.9007 20.364C21 20.1582 21 19.9181 21 19.438V16.6207C21 16.2169 21 16.015 20.9335 15.842C20.8749 15.6891 20.7795 15.553 20.6559 15.4456C20.516 15.324 20.3262 15.255 19.9468 15.117L16.74 13.9509C16.2985 13.7904 16.0777 13.7101 15.8683 13.7237C15.6836 13.7357 15.5059 13.7988 15.3549 13.9058C15.1837 14.0271 15.0629 14.2285 14.8212 14.6314L14 16C11.3501 14.7999 9.2019 12.6489 8 10L9.36863 9.17882C9.77145 8.93713 9.97286 8.81628 10.0942 8.64506C10.2012 8.49408 10.2643 8.31637 10.2763 8.1317C10.2899 7.92227 10.2096 7.70153 10.0491 7.26005L8.88299 4.05321C8.745 3.67376 8.67601 3.48403 8.55442 3.3441C8.44701 3.22049 8.31089 3.12515 8.15802 3.06645C7.98496 3 7.78308 3 7.37932 3H4.56201C4.08188 3 3.84181 3 3.63598 3.09925C3.4655 3.18146 3.29814 3.33701 3.2037 3.50103C3.08968 3.69907 3.07375 3.91662 3.04189 4.35173C3.01413 4.73086 3 5.11378 3 5.5Z" stroke="#F53A3F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg><a href="">+91 9876543210</a></p>
+                    <p className='my-2'><Mail className='inline-block mr-4 text-[var(--primary-color)]'/><a href="">globalblooddonoralliance@gmail.com</a></p>
+                    <p className='my-2'><Phone className='inline-block mr-4 text-[var(--primary-color)]'/><a href="">+91 9876543210</a></p>
                 </div>
             </div>
-            <div className='mx-2 my-8 md:w-[20%]'>
-                <h2 className='text-2xl my-2 font-bold'>Quick Links</h2>
-                <ul className='text-gray-400'>
-                    <li className='my-2'>Home</li>
-                    <li className='my-2'>About Us</li>
-                    <li className='my-2'>Find Donors</li>
-                    <li className='my-2'>Request Blood</li>
-                    <li className='my-2'>Blood Banks</li>
-                    <li className='my-2'>Hospitals</li>
-                    <li className='my-2'>Blood Compatibility</li>
-                    <li className='my-2'>Become a Donor</li>
-                    <li className='my-2'>Contact Us</li>
-                    <li className='my-2'>FAQs</li>
-                </ul>
-            </div>
+           
             <div className='mx-2 my-8 md:w-[20%]'>
                 <h2 className='text-2xl my-2 font-bold'>Services</h2>
                 <ul className='text-gray-400'>
@@ -58,12 +47,8 @@ function Footer() {
             <div className='mx-2 my-8 md:w-[20%]'>
                 <h2 className='text-2xl my-2 font-bold'>Support</h2>
                 <ul className='text-gray-400'>
-                    <li className='my-2'>Help Center</li>
-                    <li className='my-2'>Privacy Policy</li>
-                    <li className='my-2'>Terms & Conditions</li>
-                    <li className='my-2'>Cookie Policy</li>
-                    <li className='my-2'>Contact Support</li>
-                    <li className='my-2'>Report an Issue</li>
+                    <li className='my-2'><Link to={"/privacy-policy"}>Privacy Policy</Link></li>
+                    <li className='my-2'><Link to={"/terms-and-conditions"}>Terms & Conditions</Link></li>
                 </ul>
             </div>
         </footer>
