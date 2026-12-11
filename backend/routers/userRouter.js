@@ -19,11 +19,6 @@ router.get("/profile", authMiddleware, getProfile);
 router.put("/profile/update/:id", authMiddleware, updateUser);
 router.put("/profile/become-donor/:id", authMiddleware, becomeDonor);
 
-// Blood Bank Route
-router.post("/register-bloodbank", registerBloodBank);
-router.post("/login-bloodbank", loginBloodBank);
-router.get("/bloodbank-profile", bloodBankAuthMiddleware, getBloodBankProfile );
-
 // Blood Request Route
 router.post("/create-blood-request",authMiddleware, createBloodRequest);
 router.get("/all-blood-request",authMiddleware, getBloodRequest);

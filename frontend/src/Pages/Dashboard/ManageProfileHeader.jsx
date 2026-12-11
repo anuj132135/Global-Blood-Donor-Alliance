@@ -25,6 +25,8 @@ import { Pulse } from "@gravity-ui/icons";
 
 function ManageProfileHeader() {
   const user = useSelector((state) => state.user.value);
+  const hospital = useSelector((state) => state.hospital.value);
+  const bloodbank = useSelector((state) => state.bloodbank.value);
 
   const handleLogout = async () => {
     const confirmed = confirm("Are you sure you want to logout?");
@@ -192,7 +194,7 @@ function ManageProfileHeader() {
                             </NavLink>
                           </li>
                         </ul>
-                      ) : (
+                      ) : hospital != null ? (
                         <ul className="text-white">
                           <li>
                             <NavLink
@@ -256,7 +258,101 @@ function ManageProfileHeader() {
                               }
                             >
                               <HeartPulse className="inline-block mr-2" />
-                              Blood Requests 
+                              Blood Requests
+                            </NavLink>
+                          </li>
+                          <li>
+                            <NavLink
+                              to="/manage-profile/user-profile-information"
+                              className={({ isActive }) =>
+                                isActive
+                                  ? "inline-block px-5 bg-red-500 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
+                                  : "inline-block px-5 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
+                              }
+                            >
+                              <UserPen className="inline-block mr-2" />
+                              Admin Information
+                            </NavLink>
+                          </li>
+                          <li>
+                            <NavLink
+                              to="/manage-profile/hospital-notifications"
+                              className={({ isActive }) =>
+                                isActive
+                                  ? "inline-block px-5 bg-red-500 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
+                                  : "inline-block px-5 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
+                              }
+                            >
+                              <Bell className="inline-block mr-2" />
+                              Notifications
+                            </NavLink>
+                          </li>
+                        </ul>
+                      ) : bloodbank != null && (
+                        <ul className="text-white">
+                          <li>
+                            <NavLink
+                              to="/manage-profile/hospital-profile-information"
+                              className={({ isActive }) =>
+                                isActive
+                                  ? "inline-block px-5 bg-red-500 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
+                                  : "inline-block px-5 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
+                              }
+                            >
+                              <Hospital className="inline-block mr-2" />
+                              Hospital Information
+                            </NavLink>
+                          </li>
+                          <li>
+                            <NavLink
+                              to="/manage-profile/hospital-address-details"
+                              className={({ isActive }) =>
+                                isActive
+                                  ? "inline-block px-5 bg-red-500 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
+                                  : "inline-block px-5 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
+                              }
+                            >
+                              <MapPin className="inline-block mr-2" />
+                              Location
+                            </NavLink>
+                          </li>
+                          <li>
+                            <NavLink
+                              to="/manage-profile/hospital-medical-services"
+                              className={({ isActive }) =>
+                                isActive
+                                  ? "inline-block px-5 bg-red-500 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
+                                  : "inline-block px-5 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
+                              }
+                            >
+                              <Stethoscope className="inline-block mr-2" />
+                              Medical Services
+                            </NavLink>
+                          </li>
+                          <li>
+                            <NavLink
+                              to="/manage-profile/hospital-blood-services"
+                              className={({ isActive }) =>
+                                isActive
+                                  ? "inline-block px-5 bg-red-500 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
+                                  : "inline-block px-5 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
+                              }
+                            >
+                              <Syringe className="inline-block mr-2" />
+                              Blood Services
+                            </NavLink>
+                          </li>
+                          <li>
+                            <NavLink
+                              to="/manage-profile/hospital-blood-request"
+                              className={({ isActive }) =>
+                                isActive
+                                  ? "inline-block px-5 bg-red-500 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
+                                  : "inline-block px-5 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
+                              }
+                            >
+                              <HeartPulse className="inline-block mr-2" />
+                              Blood Requests
                             </NavLink>
                           </li>
                           <li>
@@ -318,18 +414,47 @@ function ManageProfileHeader() {
       </div>
       <div>
         <div className="flex items-center justify-end">
-          <Link>
-            <Badge.Anchor className="m-4">
-              <Avatar size="sm" className="bg-red-200 border border-gray-500">
-                <Avatar.Fallback className="bg-[var(--bg-color)]">
-                  <Bell className="text-white " />
-                </Avatar.Fallback>
-              </Avatar>
-              <Badge color="danger" size="sm">
-                5
-              </Badge>
-            </Badge.Anchor>
-          </Link>
+          {user != null ? (
+            <Link to="/manage-profile/user-notifications">
+              <Badge.Anchor className="m-4">
+                <Avatar size="sm" className="bg-red-200 border border-gray-500">
+                  <Avatar.Fallback className="bg-[var(--bg-color)]">
+                    <Bell className="text-white" />
+                  </Avatar.Fallback>
+                </Avatar>
+                <Badge color="danger" size="sm">
+                  5
+                </Badge>
+              </Badge.Anchor>
+            </Link>
+          ) : hospital != null ? (
+            <Link to="/manage-profile/hospital-notifications">
+              <Badge.Anchor className="m-4">
+                <Avatar size="sm" className="bg-red-200 border border-gray-500">
+                  <Avatar.Fallback className="bg-[var(--bg-color)]">
+                    <Bell className="text-white" />
+                  </Avatar.Fallback>
+                </Avatar>
+                <Badge color="danger" size="sm">
+                  5
+                </Badge>
+              </Badge.Anchor>
+            </Link>
+          ) : bloodbank != null ? (
+            <Link to="/manage-profile/bloodbank-notifications">
+              <Badge.Anchor className="m-4">
+                <Avatar size="sm" className="bg-red-200 border border-gray-500">
+                  <Avatar.Fallback className="bg-[var(--bg-color)]">
+                    <Bell className="text-white" />
+                  </Avatar.Fallback>
+                </Avatar>
+                <Badge color="danger" size="sm">
+                  5
+                </Badge>
+              </Badge.Anchor>
+            </Link>
+
+          ) : null}
         </div>
       </div>
     </section>

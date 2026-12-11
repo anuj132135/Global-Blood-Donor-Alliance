@@ -17,6 +17,7 @@ import { Controller, useForm } from "react-hook-form";
 function Profile() {
   const user = useSelector((state) => state.user.value);
   const hospital = useSelector((state) => state.hospital.value);
+  const bloodbank = useSelector((state) => state.bloodbank.value);
   const [bloodRequests, setBloodRequests] = useState([]);
   const dispatch = useDispatch();
   const {
@@ -62,7 +63,6 @@ function Profile() {
     };
 
     getBloodRequests();
-    
   }, []);
 
   return (
@@ -73,7 +73,9 @@ function Profile() {
             <Avatar className="w-[10rem] h-[10rem] border-2">
               <Avatar.Image src="" />
               <Avatar.Fallback className="text-5xl bg-green-950 text-white">
-                {user?.fullname?.charAt(0) || hospital?.hospitalName?.charAt(0)}
+                {user?.fullname?.charAt(0) ||
+                  hospital?.hospitalName?.charAt(0) ||
+                  bloodbank?.bloodBankName?.charAt(0)}
               </Avatar.Fallback>
             </Avatar>
             <Badge className="w-10 h-10 bg-[var(--primary-color)]">
@@ -82,7 +84,9 @@ function Profile() {
           </Badge.Anchor>
           <div className="mx-6 flex flex-col">
             <h1 className="text-4xl customFont my-4 mb-0 text-center lg:text-left">
-              {user?.fullname || hospital?.hospitalName}
+              {user?.fullname ||
+                hospital?.hospitalName ||
+                bloodbank?.bloodBankName}
             </h1>
 
             <div className="flex items-center justify-center">
@@ -124,14 +128,15 @@ function Profile() {
                   </Chip>
                 ) : (
                   <Chip className="bg-green-950 text-green-300 m-auto lg:m-0 my-3">
-                    <ShieldCheck /> Varified Donor
+                    <ShieldCheck /> Verified Donor
                   </Chip>
                 )}
+
                 <small className="text-gray-400 text-center lg:text-left my-2">
                   Donor ID: <span className="text-white">{user?.donorId}</span>
                 </small>
               </>
-            ) : (hospital != null ? (
+            ) : hospital != null ? (
               <>
                 {hospital?.isVarified === false ? (
                   <Chip className="bg-yellow-950 text-yellow-300 m-auto lg:m-0 my-3">
@@ -139,14 +144,33 @@ function Profile() {
                   </Chip>
                 ) : (
                   <Chip className="bg-green-950 text-green-300 m-auto lg:m-0 my-3">
-                    <ShieldCheck /> Varified Hospital
+                    <ShieldCheck /> Verified Hospital
                   </Chip>
                 )}
+
                 <small className="text-gray-400 text-center lg:text-left my-2">
-                  Hospital ID: <span className="text-white">{hospital?.regNumber}</span>
+                  Hospital ID:{" "}
+                  <span className="text-white">{hospital?.regNumber}</span>
                 </small>
               </>
-            ): null)}
+            ) : bloodbank != null ? (
+              <>
+                {bloodbank?.isVarified === false ? (
+                  <Chip className="bg-yellow-950 text-yellow-300 m-auto lg:m-0 my-3">
+                    <ShieldAlert /> Pending Verification
+                  </Chip>
+                ) : (
+                  <Chip className="bg-green-950 text-green-300 m-auto lg:m-0 my-3">
+                    <ShieldCheck /> Verified Blood Bank
+                  </Chip>
+                )}
+
+                <small className="text-gray-400 text-center lg:text-left my-2">
+                  Blood Bank ID:{" "}
+                  <span className="text-white">{bloodbank?.registrationNumber}</span>
+                </small>
+              </>
+            ) : null}
           </div>
         </div>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-0 my-4 lg:my-0">
@@ -163,7 +187,8 @@ function Profile() {
             <Siren className="text-green-500 bg-green-950 w-10 h-10 p-2 rounded-xl" />
             <h1 className="customFont text-3xl">
               {
-                bloodRequests.filter((data) => data.urgency === "Emergency").length
+                bloodRequests.filter((data) => data.urgency === "Emergency")
+                  .length
               }
             </h1>
             <small className="uppercase text-[12px] text-center text-gray-400 font-bold">

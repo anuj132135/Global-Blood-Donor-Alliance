@@ -31,10 +31,13 @@ import { setHospital } from "../Authentication/hospitalAuthSlice";
 import { setLoader } from "../Authentication/loaderSlice";
 import api from "../api/api";
 import hospitalApi from "../api/hosptialApi";
+import bloodbankApi from "../api/bloodbankApi";
+import { setBloodbank } from "../Authentication/bloodbankAuthSlice";
 
 function SearchDonor() {
   const user = useSelector((state) => state.user.value);
   const hospital = useSelector((state) => state.hospital.value);
+  const bloodbank = useSelector((state) => state.bloodbank.value);
   const loader = useSelector((state) => state.loader.value);
   const role = localStorage.getItem("role");
 
@@ -77,6 +80,19 @@ function SearchDonor() {
       };
 
       getHospitalProfile();
+    } else if (role === "Bloodbank") {
+      const getBloodbankProfile = async () => {
+        try {
+          const response = await bloodbankApi.get("/bloodbank-profile");
+          dispatch(setBloodbank(response.data.bloodbank));
+        } catch (error) {
+          dispatch(setBloodbank(null));
+        } finally {
+          dispatch(setLoader(false));
+        }
+      };
+
+      getBloodbankProfile();
     }
   }, [dispatch]);
 

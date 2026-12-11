@@ -16,11 +16,13 @@ import Footer from "../Components/Footer";
 import "./Home.css";
 import { Link, useNavigate } from "react-router-dom";
 import api from "../api/api";
+import bloodbankApi from "../api/bloodbankApi";
 import { locationData } from "../api/locationData";
 import getLocation from "../api/getLocaton";
 import { useDispatch, useSelector } from "react-redux";
 import { setUser } from "../Authentication/authSlice";
 import { setHospital } from "../Authentication/hospitalAuthSlice";
+import { setBloodbank } from "../Authentication/bloodbankAuthSlice";
 import { setLoader } from "../Authentication/loaderSlice";
 import { HomeSkeleton } from "../Skeleton/HomeSkeleton";
 import {
@@ -49,11 +51,12 @@ import BecomeDonor from "../Components/BecomeDonor";
 import hospitalApi from "../api/hosptialApi";
 import BloodRequest from "../Components/BloodRequest";
 import { Controller, useForm } from "react-hook-form";
-import { CircleFill, Envelope, HeartFill, StarFill, } from "@gravity-ui/icons";
+import { CircleFill, Envelope, HeartFill, StarFill } from "@gravity-ui/icons";
 
 function Home() {
   const user = useSelector((state) => state.user.value);
   const hospital = useSelector((state) => state.hospital.value);
+  const bloodbank = useSelector((state) => state.bloodbank.value);
   const loader = useSelector((state) => state.loader.value);
   const role = localStorage.getItem("role");
   const [selectedState, setSelectedState] = useState("");
@@ -93,6 +96,19 @@ function Home() {
       };
 
       getHospitalProfile();
+    } else if (role === "Bloodbank") {
+      const getBloodbankProfile = async () => {
+        try {
+          const response = await bloodbankApi.get("/bloodbank-profile");
+          dispatch(setBloodbank(response.data.bloodbank));
+        } catch (error) {
+          dispatch(setBloodbank(null));
+        } finally {
+          dispatch(setLoader(false));
+        }
+      };
+
+      getBloodbankProfile();
     }
   }, [dispatch]);
 
@@ -152,7 +168,7 @@ function Home() {
             <>
               <BecomeDonor className="m-2 mb-8 md:m-4 p-6 bg-transparent border" />
             </>
-          ) : hospital != null ? (
+          ) : hospital != null || bloodbank != null ? (
             <BloodRequest className="bg-[var(--primary-color)] my-6" />
           ) : (
             <>
@@ -174,7 +190,7 @@ function Home() {
         <div className="hero-image md:scale-150 lg:w-[50%] mx-auto">
           <div className="circle"></div>
           <div className="heart">
-            <HeartPulse size={100}/>
+            <HeartPulse size={100} />
           </div>
         </div>
       </div>
@@ -422,16 +438,25 @@ function Home() {
                         <h1 className="text-gray-400 text-sm font-bold">
                           Last Donation
                         </h1>
-                        <p className="font-bold">
+                        <p className="font-bold text-xs">
                           <Clock className="w-3 mr-2 inline" />
-                          {data.lastDonation === null && "Not Available"}
+                          {data.lastDonation === null
+                            ? "Not Available"
+                            : new Date(data.lastDonation).toLocaleDateString(
+                                "en-IN",
+                                {
+                                  day: "2-digit",
+                                  month: "short",
+                                  year: "numeric",
+                                },
+                              )}
                         </p>
                       </div>
                       <div className="px-4 py-2 rounded-xl border-1 border-gray-500">
                         <h1 className="text-gray-400 text-sm font-bold">
                           Total Donations
                         </h1>
-                        <p className="font-bold text-red-400">
+                        <p className="font-bold text-red-400 text-xs">
                           <HeartFill className="w-4 mr-2 inline" />{" "}
                           {data.totalDonation} Times
                         </p>
@@ -598,7 +623,7 @@ function Home() {
             blood request to instantly connect with nearby compatible donors,
             hospitals, and blood banks.
           </p>
-          {role == "Hospital" || role == "User" ? (
+          {role == "Hospital" || role == "User" || role == "Bloodbank" ? (
             <>
               <BloodRequest className="my-8 bg-[var(--text-color)] text-[var(--primary-color)] px-8" />
             </>
@@ -613,7 +638,10 @@ function Home() {
             </>
           )}
         </div>
-        <Ambulance size={250} className="text-gray-500 absolute ambulance hidden md:block md:right-20 md:bottom-5"/>
+        <Ambulance
+          size={250}
+          className="text-gray-500 absolute ambulance hidden md:block md:right-20 md:bottom-5"
+        />
       </div>
 
       {/* Why Chooose Section */}
@@ -636,7 +664,7 @@ function Home() {
         </p>
         <div className=" md:mx-auto md:w-[80%] md:grid md:grid-cols-2 lg:grid-cols-3">
           <Card className=" p-6 bg-[var(--bg-box-color)] rounded-2xl m-6 ">
-            <Droplets size={60} className="text-[var(--primary-color)]"/>
+            <Droplets size={60} className="text-[var(--primary-color)]" />
             <Card.Header>
               <Card.Title className="text-xl my-6 text-[var(--text-color)]">
                 Verified Donor Network
@@ -648,7 +676,7 @@ function Home() {
             </Card.Header>
           </Card>
           <Card className=" p-6 bg-[var(--bg-box-color)] rounded-2xl m-6 ">
-            <Zap size={60} className="text-[var(--primary-color)]"/>
+            <Zap size={60} className="text-[var(--primary-color)]" />
             <Card.Header>
               <Card.Title className="text-xl my-6 text-[var(--text-color)]">
                 Fast Blood Search
@@ -660,7 +688,7 @@ function Home() {
             </Card.Header>
           </Card>
           <Card className=" p-6 bg-[var(--bg-box-color)] rounded-2xl m-6 ">
-            <Siren size={60} className="text-[var(--primary-color)]"/>
+            <Siren size={60} className="text-[var(--primary-color)]" />
             <Card.Header>
               <Card.Title className="text-xl my-6 text-[var(--text-color)]">
                 Emergency Blood Requests
@@ -672,7 +700,7 @@ function Home() {
             </Card.Header>
           </Card>
           <Card className=" p-6 bg-[var(--bg-box-color)] rounded-2xl m-6 ">
-            <Hospital size={60} className="text-[var(--primary-color)]"/>
+            <Hospital size={60} className="text-[var(--primary-color)]" />
             <Card.Header>
               <Card.Title className="text-xl my-6 text-[var(--text-color)]">
                 Hospital & Blood Bank Integration
@@ -684,7 +712,7 @@ function Home() {
             </Card.Header>
           </Card>
           <Card className=" p-6 bg-[var(--bg-box-color)] rounded-2xl m-6 ">
-          <MapPin size={60} className="text-[var(--primary-color)]"/>
+            <MapPin size={60} className="text-[var(--primary-color)]" />
             <Card.Header>
               <Card.Title className="text-xl my-6 text-[var(--text-color)]">
                 Smart Location Matching
@@ -696,7 +724,7 @@ function Home() {
             </Card.Header>
           </Card>
           <Card className=" p-6 bg-[var(--bg-box-color)] rounded-2xl m-6 ">
-            <Lock size={60} className="text-[var(--primary-color)]"/>
+            <Lock size={60} className="text-[var(--primary-color)]" />
             <Card.Header>
               <Card.Title className="text-xl my-6 text-[var(--text-color)]">
                 Secure & Private
@@ -729,7 +757,10 @@ function Home() {
         </p>
         <div className="how-it-works-card relative md:mx-auto lg:w-[80%] md:grid md:grid-cols-4 after:content-[''] after:absolute after:h-[80%] md:after:h-[2px] md:after:w-[80%] after:w-[2px] after:bg-[var(--primary-color)] md:after:left-[10%] after:left-[50%] md:after:top-[30%] after:top-[10%] ">
           <Card className=" p-6 bg-[var(--bg-color)] md:bg-transparent m-10 md:m-6 flex justify-center items-center">
-            <User size={150} className="bg-[var(--bg-box-color)] p-6 rounded-full text-[var(--primary-color)]"/>
+            <User
+              size={150}
+              className="bg-[var(--bg-box-color)] p-6 rounded-full text-[var(--primary-color)]"
+            />
             <Card.Header>
               <Card.Title className="text-xl my-6 text-[var(--text-color)] text-center">
                 Register
@@ -741,7 +772,10 @@ function Home() {
             </Card.Header>
           </Card>
           <Card className=" p-6 bg-[var(--bg-color)] md:bg-transparent m-10 md:m-6 flex justify-center items-center">
-            <Verified size={150} className="bg-[var(--bg-box-color)] p-6 rounded-full text-[var(--primary-color)]"/>
+            <Verified
+              size={150}
+              className="bg-[var(--bg-box-color)] p-6 rounded-full text-[var(--primary-color)]"
+            />
             <Card.Header>
               <Card.Title className="text-xl my-6 text-[var(--text-color)] text-center">
                 Verify Your Account
@@ -753,7 +787,10 @@ function Home() {
             </Card.Header>
           </Card>
           <Card className=" p-6 bg-[var(--bg-color)] md:bg-transparent m-10 md:m-6 flex justify-center items-center">
-            <Search size={150} className="bg-[var(--bg-box-color)] p-6 rounded-full text-[var(--primary-color)]"/>
+            <Search
+              size={150}
+              className="bg-[var(--bg-box-color)] p-6 rounded-full text-[var(--primary-color)]"
+            />
             <Card.Header>
               <Card.Title className="text-xl my-6 text-[var(--text-color)] text-center">
                 Search or Donate Blood
@@ -765,7 +802,10 @@ function Home() {
             </Card.Header>
           </Card>
           <Card className=" p-6 bg-[var(--bg-color)] md:bg-transparent m-10 md:m-6 flex justify-center items-center">
-            <Heart size={150} className="bg-[var(--bg-box-color)] p-6 rounded-full text-[var(--primary-color)]"/>
+            <Heart
+              size={150}
+              className="bg-[var(--bg-box-color)] p-6 rounded-full text-[var(--primary-color)]"
+            />
             <Card.Header>
               <Card.Title className="text-xl my-6 text-[var(--text-color)] text-center">
                 Save Lives
@@ -892,8 +932,6 @@ function Home() {
         </div>
       </div>
 
-
-    
       {/* Footer */}
       <Footer />
     </>

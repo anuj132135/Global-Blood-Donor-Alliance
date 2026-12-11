@@ -1,7 +1,7 @@
 import { useForm } from "react-hook-form";
 import { Link, useNavigate } from "react-router-dom";
 import "../Pages/UserReg.css";
-import api from "../api/api";
+import bloodbankApi from "../api/bloodbankApi";
 
 function BloodbankLogin() {
 
@@ -17,7 +17,8 @@ function BloodbankLogin() {
     
       const onSubmit = async (data) => {
         try {
-          const response = await api.post("/login-bloodbank", data);
+          const response = await bloodbankApi.post("/login-bloodbank", data);
+          localStorage.setItem("role",response.data.role);
           alert(response.data.message)
           reset();
           navigate('/');

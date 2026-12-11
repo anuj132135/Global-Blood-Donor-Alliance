@@ -27,8 +27,16 @@ import HospitalBloodServices from "./Pages/Dashboard/Hospital/HospitalBloodServi
 import HospitalBloodRequest from "./Pages/Dashboard/Hospital/HospitalBloodRequest";
 import HospitalAdminInfo from "./Pages/Dashboard/Hospital/HospitalAdminInfo";
 import HospitalNotifications from "./Pages/Dashboard/Hospital/HospitalNotifications";
+import BloodbankProfileInformation from "./Pages/Dashboard/Bloodbank/BloodbankProfileInformation";
+import BloodbankAddressDetails from "./Pages/Dashboard/Bloodbank/BloodbankAddressDetails";
+import BloodbankServices from "./Pages/Dashboard/Bloodbank/BloodbankServices";
+import BloodBankBloodAvailability from "./Pages/Dashboard/Bloodbank/BloodBankBloodAvailability";
+import BloodbankBloodRequest from "./Pages/Dashboard/Bloodbank/BloodbankBloodRequest";
+import BloodbankAdminInfo from "./Pages/Dashboard/Bloodbank/BloodbankAdminInfo";
+import BloodbankNotifications from "./Pages/Dashboard/Bloodbank/BloodbankNotifications";
 
 function App() {
+  
   return (
     <>
     <Routes>
@@ -60,6 +68,15 @@ function App() {
       <Route path="/manage-profile/hospital-blood-request" element={<HospitalBloodRequest/>}/>
       <Route path="/manage-profile/hospital-admin-information" element={<HospitalAdminInfo/>}/>
       <Route path="/manage-profile/hospital-notifications" element={<HospitalNotifications/>}/>
+
+      <Route path="/manage-profile/bloodbank-profile-information" element={<BloodbankProfileInformation/>}/>
+      <Route path="/manage-profile/bloodbank-address-details" element={<BloodbankAddressDetails/>}/>
+      <Route path="/manage-profile/bloodbank-medical-services" element={<BloodbankServices/>}/>
+      <Route path="/manage-profile/bloodbank-blood-services" element={<BloodBankBloodAvailability/>}/>
+      <Route path="/manage-profile/bloodbank-blood-request" element={<BloodbankBloodRequest/>}/>
+      <Route path="/manage-profile/bloodbank-admin-information" element={<BloodbankAdminInfo/>}/>
+      <Route path="/manage-profile/bloodbank-notifications" element={<BloodbankNotifications/>}/>
+
 
       <Route path="*" element={<NotFound/>}/>
       

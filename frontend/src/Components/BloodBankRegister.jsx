@@ -4,8 +4,8 @@ import { Button } from "@heroui/react";
 import { useForm } from "react-hook-form";
 import { Link, useNavigate } from "react-router-dom";
 import { Droplet } from "lucide-react";
-import api from "../api/api";
 import getLocation from "../api/getLocaton";
+import bloodbankApi from "../api/bloodbankApi";
 
 function BloodBankRegister() {
   const navigate = useNavigate();
@@ -26,12 +26,13 @@ function BloodBankRegister() {
         ...data,
         location,
       };
-      const response = await api.post("/register-bloodbank", requestData);
+      const response = await bloodbankApi.post("/register-bloodbank", requestData);
+      localStorage.setItem("role",response.data.role);
       alert(response.data.message);
       reset();
       navigate("/");
     } catch (error) {
-      alert(error.response?.data?.message || "Something went wrong");
+      alert(error.response?.statusText || "Something went wrong");
     }
   };
 

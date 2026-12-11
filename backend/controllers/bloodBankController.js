@@ -50,6 +50,13 @@ const registerBloodBank = async (req, res) => {
 
     const otp = Math.floor(100000 + Math.random() * 900000).toString();
 
+     const bloodStatus = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"].map(
+      (bloodGroup) => ({
+        bloodGroup,
+        status: "Available",
+      }),
+    );
+
     const register = await BloodBank.create({
       bloodBankName,
       bloodBankType,
@@ -68,6 +75,7 @@ const registerBloodBank = async (req, res) => {
       password : hashPassword,
       services,
       terms,
+      bloodStatus,
       otp,
       otpExpiry: Date.now() + 10 * 60 * 1000,
     });
@@ -95,6 +103,7 @@ const registerBloodBank = async (req, res) => {
     });
 
     res.status(201).json({
+      role: "BloodBank",
       message: "Blood bank registered successfully!",
     })
     
@@ -142,6 +151,7 @@ const loginBloodBank = async (req, res) => {
     });
 
     res.status(200).json({
+      role: "Bloodbank",
       message: "You are loggedin successfully!",
     })
   } catch (err) {
@@ -154,10 +164,34 @@ const loginBloodBank = async (req, res) => {
 const getBloodBankProfile = async (req, res) => {
   res.json({
     success: true,
-    bloodBank: req.bloodBank,
+    bloodbank: req.bloodBank,
   });
 };
 
+const updateBloodBank = async (req, res) => {
+  try {
+    const bloodbank = await BloodBank.findByIdAndUpdate(req.params.id, req.body, {
+      new: true,
+      runValidators: true,
+    });
+
+    if (!bloodbank) {
+      return res.status(404).json({
+        message: "Blood Bank not found ",
+      });
+    }
+    res.status(200).json({
+      message: "Profile updated successfully",
+      bloodbank,
+    });
+  } catch (error) {
+    console.error("Update user error:", error);
+
+    res.status(500).json({
+      message: error.message,
+    });
+  }
+};
 
 
 // const uploadImage = async (req, res) => {
@@ -185,4 +219,4 @@ const getBloodBankProfile = async (req, res) => {
 // };
 
 // module.exports = { registerUser, loginUser, getProfile, uploadImage };
-module.exports = { registerBloodBank, loginBloodBank , getBloodBankProfile};
+module.exports = { registerBloodBank, loginBloodBank , getBloodBankProfile, updateBloodBank};

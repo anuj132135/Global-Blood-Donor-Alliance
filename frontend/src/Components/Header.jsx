@@ -10,6 +10,7 @@ import { Bell, Droplet } from "lucide-react";
 function Header() {
   const user = useSelector((state) => state.user.value);
   const hospital = useSelector((state) => state.hospital.value);
+  const bloodbank = useSelector((state) => state.bloodbank.value);
   const role = localStorage.getItem("role");
 
   const navigate = useNavigate();
@@ -147,7 +148,7 @@ function Header() {
             </div>
             {/* Buttons */}
             <div className="hidden lg:ml-6 lg:flex absolute inset-y-0 right-0 pr-2 lg:static lg:inset-auto lg:ml-6 lg:pr-0 ">
-              {hospital != null || user != null ? (
+              {hospital != null || user != null || bloodbank != null ? (
                 <BloodRequest className="bg-[var(--bg-color)] border border-1 mx-2" />
               ) : (
                 <>
@@ -170,7 +171,7 @@ function Header() {
                 user?.donorId === null && (
                   <BecomeDonor className="w-full bg-[var(--primary-color)]" />
                 )
-              ) : hospital != null ? null : (
+              ) : hospital != null || bloodbank != null ? null : (
                 <Link to="/user-login">
                   <Button className="w-full bg-[var(--primary-color)]">
                     <Droplet />
@@ -180,14 +181,14 @@ function Header() {
               )}
             </div>
             {/* User Profile */}
-            {user != null || hospital != null ? (
+            {user != null || hospital != null || bloodbank != null ? (
               <div className="absolute inset-y-0 right-0 flex items-center pr-2 lg:static lg:inset-auto lg:ml-6 lg:pr-0">
                 <button
                   type="button"
                   className="relative rounded-full p-1 text-gray-400 hover:text-white focus:outline-2 focus:outline-offset-2 focus:outline-indigo-500"
                 >
                   <span className="sr-only">View notifications</span>
-                  {role === "User" ? <Link to={"/manage-profile/notifications"}><Bell/></Link> : <Link to={"/manage-profile/hospital-notifications"}><Bell/></Link>}
+                  {role === "User" ? (<Link to={"/manage-profile/notifications"}><Bell/></Link>) :role === "Hospital" ? ( <Link to={"/manage-profile/hospital-notifications"}><Bell/></Link>) : role === "Bloodbank" ? ( <Link to={"/manage-profile/bloodbank-notifications"}><Bell/></Link>) : ""}
                 </button>
 
                 <el-dropdown className="relative ml-3">
@@ -220,9 +221,16 @@ function Header() {
                       >
                         Your profile
                       </Link>
-                    ) : (
+                    ) : role === "Bloodbank" ? (
                       <Link
-                        to="/null"
+                        to="/manage-profile/bloodbank-profile-information"
+                        className="block px-4 py-2 text-sm text-gray-300 focus:bg-white/5 focus:outline-hidden"
+                      >
+                        Your profile
+                      </Link>
+                    ): (
+                      <Link
+                        to=""
                         className="block px-4 py-2 text-sm text-gray-300 focus:bg-white/5 focus:outline-hidden"
                       >
                         Your profile
@@ -304,7 +312,7 @@ function Header() {
             >
               Contact Us
             </NavLink>
-            {user != null || hospital != null ? (
+            {user != null || hospital != null || bloodbank != null ? (
               <BloodRequest className="w-full my-2 bg-[var(--bg-color)] border" />
             ) : (
               <>
@@ -327,7 +335,7 @@ function Header() {
               user?.donorId != null && (
                 <BecomeDonor className="w-full bg-[var(--primary-color)]" />
               )
-            ) : hospital != null ? null : (
+            ) : hospital != null || bloodbank != null ? null : (
               <Link to="/user-login">
                 <Button className="w-full bg-[var(--primary-color)]">
                   <Droplet />

@@ -26,6 +26,8 @@ import { Pulse } from "@gravity-ui/icons";
 
 function Sidebar() {
   const user = useSelector((state) => state.user.value);
+  const hospital = useSelector((state) => state.hospital.value);
+  const bloodbank = useSelector((state) => state.bloodbank.value);
   const navigate = useNavigate();
 
   const handleLogout = async () => {
@@ -166,7 +168,7 @@ function Sidebar() {
                     <LogOut onClick={handleLogout} className="text-red-500" />
                   </li>
                 </ul>
-              ) : (
+              ) : hospital != null ? (
                 <ul className="flex flex-col justify-center items-center">
                   <li title="Hospital Information">
                     <NavLink
@@ -192,7 +194,7 @@ function Sidebar() {
                       <MapPin />
                     </NavLink>
                   </li>
-                  <li title="Medical Services">
+                  <li title="Hospital Services">
                     <NavLink
                       to="/manage-profile/hospital-medical-services"
                       className={({ isActive }) =>
@@ -204,7 +206,7 @@ function Sidebar() {
                       <Stethoscope />
                     </NavLink>
                   </li>
-                  <li title="Blood Services">
+                  <li title="Blood Availability">
                     <NavLink
                       to="/manage-profile/hospital-blood-services"
                       className={({ isActive }) =>
@@ -243,6 +245,96 @@ function Sidebar() {
                   <li title="Notifications">
                     <NavLink
                       to="/manage-profile/hospital-notifications"
+                      className={({ isActive }) =>
+                        isActive
+                          ? "inline-block px-5 bg-red-500 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
+                          : "inline-block px-5 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
+                      }
+                    >
+                      <Bell />
+                    </NavLink>
+                  </li>
+                  <li title="Logout " className="cursor-pointer my-4">
+                    <LogOut onClick={handleLogout} className="text-red-500" />
+                  </li>
+                </ul>
+              ) : bloodbank != null && (
+                <ul className="flex flex-col justify-center items-center">
+                  <li title="Bloodbank Information">
+                    <NavLink
+                      to="/manage-profile/bloodbank-profile-information"
+                      className={({ isActive }) =>
+                        isActive
+                          ? "inline-block px-5 bg-red-500 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
+                          : "inline-block px-5 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
+                      }
+                    >
+                      <Hospital />
+                    </NavLink>
+                  </li>
+                  <li title="Location">
+                    <NavLink
+                      to="/manage-profile/bloodbank-address-details"
+                      className={({ isActive }) =>
+                        isActive
+                          ? "inline-block px-5 bg-red-500 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
+                          : "inline-block px-5 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
+                      }
+                    >
+                      <MapPin />
+                    </NavLink>
+                  </li>
+                  <li title="Blood Bank Services">
+                    <NavLink
+                      to="/manage-profile/bloodbank-medical-services"
+                      className={({ isActive }) =>
+                        isActive
+                          ? "inline-block px-5 bg-red-500 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
+                          : "inline-block px-5 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
+                      }
+                    >
+                      <Stethoscope />
+                    </NavLink>
+                  </li>
+                  <li title="Blood Availability">
+                    <NavLink
+                      to="/manage-profile/bloodbank-blood-services"
+                      className={({ isActive }) =>
+                        isActive
+                          ? "inline-block px-5 bg-red-500 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
+                          : "inline-block px-5 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
+                      }
+                    >
+                      <Syringe />
+                    </NavLink>
+                  </li>
+                  <li title="Blood Requests">
+                    <NavLink
+                      to="/manage-profile/bloodbank-blood-request"
+                      className={({ isActive }) =>
+                        isActive
+                          ? "inline-block px-5 bg-red-500 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
+                          : "inline-block px-5 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
+                      }
+                    >
+                      <HeartPulse />
+                    </NavLink>
+                  </li>
+                  <li title="Admin Informaton">
+                    <NavLink
+                      to="/manage-profile/bloodbank-admin-information"
+                      className={({ isActive }) =>
+                        isActive
+                          ? "inline-block px-5 bg-red-500 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
+                          : "inline-block px-5 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
+                      }
+                    >
+                      <UserPen />
+                    </NavLink>
+                  </li>
+                  <li title="Notifications">
+                    <NavLink
+                      to="/manage-profile/bloodbank-notifications"
                       className={({ isActive }) =>
                         isActive
                           ? "inline-block px-5 bg-red-500 rounded-xl py-3 w-[100%] hover:bg-[var(--primary-color)]"
@@ -440,7 +532,7 @@ function Sidebar() {
                           }
                         >
                           <Stethoscope className="inline-block mr-2" />
-                          Medical Services
+                          Hospital Services
                         </NavLink>
                       </li>
                       <li>
@@ -453,7 +545,7 @@ function Sidebar() {
                           }
                         >
                           <Syringe className="inline-block mr-2" />
-                          Blood Services
+                          Blood Availability
                         </NavLink>
                       </li>
                       <li>

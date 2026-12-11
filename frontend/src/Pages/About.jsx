@@ -21,10 +21,13 @@ import {
   Verified,
   Zap,
 } from "lucide-react";
+import bloodbankApi from "../api/bloodbankApi";
+import { setBloodbank } from "../Authentication/bloodbankAuthSlice";
 
 function About() {
   const user = useSelector((state) => state.user.value);
   const hospital = useSelector((state) => state.hospital.value);
+  const bloodbank = useSelector((state) => state.bloodbank.value);
   const loader = useSelector((state) => state.loader.value);
   const role = localStorage.getItem("role");
 
@@ -56,6 +59,19 @@ function About() {
       };
 
       getHospitalProfile();
+    } else if (role === "Bloodbank") {
+      const getBloodbankProfile = async () => {
+        try {
+          const response = await bloodbankApi.get("/bloodbank-profile");
+          dispatch(setBloodbank(response.data.bloodbank));
+        } catch (error) {
+          dispatch(setBloodbank(null));
+        } finally {
+          dispatch(setLoader(false));
+        }
+      };
+
+      getBloodbankProfile();
     }
   }, [dispatch]);
 
@@ -194,8 +210,11 @@ function About() {
             </Card.Header>
           </Card>
           <Card className=" p-6 bg-[var(--bg-color)] md:bg-transparent m-10 md:m-6 flex justify-center items-center">
-                        <Verified size={150} className="bg-[var(--bg-box-color)] p-6 rounded-full text-[var(--primary-color)]"/>
-            
+            <Verified
+              size={150}
+              className="bg-[var(--bg-box-color)] p-6 rounded-full text-[var(--primary-color)]"
+            />
+
             <Card.Header>
               <Card.Title className="text-xl my-6 text-[var(--text-color)] text-center">
                 Verify Your Account
@@ -207,7 +226,10 @@ function About() {
             </Card.Header>
           </Card>
           <Card className=" p-6 bg-[var(--bg-color)] md:bg-transparent m-10 md:m-6 flex justify-center items-center">
-            <Search size={150} className="bg-[var(--bg-box-color)] p-6 rounded-full text-[var(--primary-color)]"/>
+            <Search
+              size={150}
+              className="bg-[var(--bg-box-color)] p-6 rounded-full text-[var(--primary-color)]"
+            />
 
             <Card.Header>
               <Card.Title className="text-xl my-6 text-[var(--text-color)] text-center">
@@ -220,7 +242,10 @@ function About() {
             </Card.Header>
           </Card>
           <Card className=" p-6 bg-[var(--bg-color)] md:bg-transparent m-10 md:m-6 flex justify-center items-center">
-            <Heart size={150} className="bg-[var(--bg-box-color)] p-6 rounded-full text-[var(--primary-color)]"/>
+            <Heart
+              size={150}
+              className="bg-[var(--bg-box-color)] p-6 rounded-full text-[var(--primary-color)]"
+            />
 
             <Card.Header>
               <Card.Title className="text-xl my-6 text-[var(--text-color)] text-center">
