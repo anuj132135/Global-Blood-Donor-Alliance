@@ -241,8 +241,12 @@ const getDonor = async (req, res) => {
         donor: null,
       },
       {
+        donorId: 1,
+        donorActive: 1,
         fullname: 1,
         location: 1,
+        city: 1,
+        isVarified: 1,
       },
     );
 
@@ -258,7 +262,7 @@ const getDonor = async (req, res) => {
 
 const searchDonor = async (req, res) => {
   try {
-    const { bloodGroup, country, state, hospital, city } = req.query;
+    const { bloodGroup, country, state, hospital, city, multiSearch } = req.query;
 
     const filter = {
       donorActive: true,
@@ -268,10 +272,15 @@ const searchDonor = async (req, res) => {
     if (country) filter.country = country;
     if (state) filter.state = state;
     if (hospital) filter.hospital = hospital;
-
     if (city) {
       filter.city = { $regex: city, $options: "i" };
     }
+    if (multiSearch) {
+    filter.$or = [
+        { fullname: { $regex: multiSearch, $options: "i" } },
+        { donorId: { $regex: multiSearch, $options: "i" } }
+    ];
+}
 
     const search = await User.find(filter);
 

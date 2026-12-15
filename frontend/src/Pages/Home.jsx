@@ -131,6 +131,7 @@ function Home() {
       const response = await api.get("/search-donor", {
         params: data,
       });
+      alert(response.data.message)
       setSearchDonor(response.data.data);
     } catch (error) {
       console.error("Search failed:", error);

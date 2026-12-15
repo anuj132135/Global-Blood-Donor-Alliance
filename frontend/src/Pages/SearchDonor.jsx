@@ -42,6 +42,7 @@ function SearchDonor() {
   const role = localStorage.getItem("role");
 
   const [donor, setDonor] = useState([]);
+  const [searchDonor, setSearchDonor] = useState([]);
   const dispatch = useDispatch();
 
   const navigate = useNavigate();
@@ -112,7 +113,23 @@ function SearchDonor() {
     getDonor();
   }, [navigate]);
 
-  const onSubmit = (data) => console.log(data);
+  const onSubmit = async (data) => {
+    try {
+      console.log(data)
+      const response = await api.get("/search-donor", {
+        params: data,
+      });
+      alert(response.data.message)
+      console.log(response.data.data)
+      setSearchDonor(response.data.data);
+    } catch (error) {
+      console.error("Search failed:", error);
+      alert(error.response?.data?.message || "Something went wrong");
+    }
+  };
+
+  
+
   return loader === true ? (
     <FindDonorSkeleton />
   ) : (
@@ -143,28 +160,30 @@ function SearchDonor() {
         <div className="hover:shadow-md hover:shadow-[var(--primary-color)] hover:border border-[var(--primary-color)] bg-[var(--bg-box-color)] m-4 p-4 rounded-xl flex justify-between">
           <div>
             <h1 className="text-gray-400 ">Registered Donors</h1>
-            <p className="text-3xl customFont my-4">25,973+</p>
+            <p className="text-3xl customFont my-4">{donor.filter((data) => data.donorId != null).length}</p>
           </div>
           <Droplet className=" p-2 rounded-xl h-10 w-10 bg-red-950 text-red-500" />
         </div>
         <div className="hover:shadow-md hover:shadow-[var(--primary-color)] hover:border border-[var(--primary-color)] bg-[var(--bg-box-color)] m-4 p-4 rounded-xl flex justify-between">
           <div>
             <h1 className="text-gray-400 ">Available Donors</h1>
-            <p className="text-3xl customFont my-4">25,973+</p>
+            <p className="text-3xl customFont my-4">{donor.filter((data) => data.donorActive === true).length}</p>
           </div>
           <Heart className=" p-2 rounded-xl h-10 w-10 bg-green-950 text-green-500" />
         </div>
         <div className="hover:shadow-md hover:shadow-[var(--primary-color)] hover:border border-[var(--primary-color)] bg-[var(--bg-box-color)] m-4 p-4 rounded-xl flex justify-between">
           <div>
             <h1 className="text-gray-400 ">Nearby Donors</h1>
-            <p className="text-3xl customFont my-4">25,973+</p>
+            <p className="text-3xl customFont my-4">{donor.filter(data =>
+  [user?.city, hospital?.city, bloodbank?.city].includes(data.city)
+).length}</p>
           </div>
           <MapPin className=" p-2 rounded-xl h-10 w-10 bg-yellow-950 text-yellow-500" />
         </div>
         <div className="hover:shadow-md hover:shadow-[var(--primary-color)] hover:border border-[var(--primary-color)] bg-[var(--bg-box-color)] m-4 p-4 rounded-xl flex justify-between">
           <div>
             <h1 className="text-gray-400 ">Verified Donors</h1>
-            <p className="text-3xl customFont my-4">25,973+</p>
+            <p className="text-3xl customFont my-4">{donor.filter((data) => data.isVarified === true).length}</p>
           </div>
           <ShieldCheck className=" p-2 rounded-xl h-10 w-10 bg-blue-950 text-blue-500" />
         </div>
@@ -180,14 +199,14 @@ function SearchDonor() {
             <input
               type="text"
               className="lg:col-span-2 "
-              placeholder=" Search by Donor name, City, Pincode, Donor ID, Hospitals...."
-              {...register("search")}
+              placeholder=" Search by Donor name or Donor ID"
+              {...register("multiSearch")}
             />
-            <select {...register("sort")}>
-              <option value="">Nearest Distance</option>
-              <option value="">Most Eligible</option>
-              <option value="">Highest Rated</option>
-              <option value="">Most Experience</option>
+            <select {...register("availability")}>
+              <option value="">All Statuses</option>
+              <option value="">Available Now</option>
+              <option value="">Available Today</option>
+              <option value="">Unavailable</option>
             </select>
           </div>
           <div className="my-4">
@@ -334,12 +353,7 @@ function SearchDonor() {
             <input type="text" placeholder="Country" {...register("country")} />
             <input type="text" placeholder="State" {...register("state")} />
             <input type="text" placeholder="City" {...register("city")} />
-            <select {...register("availability")}>
-              <option value="">All Statuses</option>
-              <option value="">Available Now</option>
-              <option value="">Available Today</option>
-              <option value="">Unavailable</option>
-            </select>
+            
           </div>
           <input type="submit" value="Filter" style={{ width: "100px" }} />
         </form>
